@@ -65,13 +65,13 @@ Window {
     property string selectedCountry: "India"
     property string selectedFlag: "🇮🇳"
     property string selectedCapital: "New Delhi"
-    property string selectedTzName: "Asia/Kolkata (IST)"
+    property string selectedTzName: "Asia/Kolkata"
     property string selectedUtcOffset: "+05:30"
     property real selectedOffsetHours: 5.5
     property string selectedCurrency: "₹ (INR)"
     property string selectedNumFormat: "1,23,456.78"
     property string selectedLatLon: "22.57° N, 88.36° E"
-    property string selectedCityLocalTime: "10:55:00 AM"
+    property string selectedCityStandardTime: ""
 
     property var regionsList: ["Asia", "America", "Europe", "Africa", "Australia", "Pacific"]
     property var zonesMap: ({
@@ -85,45 +85,45 @@ Window {
 
     // Complete Country Dossier Dataset (inspired by worldmap.page)
     property var citiesGeoData: [
-        {country: "India", flag: "🇮🇳", city: "Kolkata", capital: "New Delhi", region: "Asia", zone: "Kolkata", tz: "Asia/Kolkata (IST)", offset: "+05:30", hours: 5.5, locale: "en_IN.UTF-8", currency: "₹ (INR)", num: "1,23,456.78", normX: 0.7105, normY: 0.4274, lat: "22.57° N", lon: "88.36° E"},
-        {country: "Japan", flag: "🇯🇵", city: "Tokyo", capital: "Tokyo", region: "Asia", zone: "Tokyo", tz: "Asia/Tokyo (JST)", offset: "+09:00", hours: 9.0, locale: "ja_JP.UTF-8", currency: "¥ (JPY)", num: "1,234,567", normX: 0.8632, normY: 0.3226, lat: "35.67° N", lon: "139.65° E"},
-        {country: "China", flag: "🇨🇳", city: "Shanghai", capital: "Beijing", region: "Asia", zone: "Shanghai", tz: "Asia/Shanghai (CST)", offset: "+08:00", hours: 8.0, locale: "zh_CN.UTF-8", currency: "¥ (CNY)", num: "1,234,567.89", normX: 0.7895, normY: 0.3790, lat: "31.23° N", lon: "121.47° E"},
-        {country: "Singapore", flag: "🇸🇬", city: "Singapore", capital: "Singapore", region: "Asia", zone: "Singapore", tz: "Asia/Singapore (SGT)", offset: "+08:00", hours: 8.0, locale: "en_SG.UTF-8", currency: "$ (SGD)", num: "1,234,567.89", normX: 0.7526, normY: 0.5565, lat: "1.35° N", lon: "103.82° E"},
-        {country: "United Arab Emirates", flag: "🇦🇪", city: "Dubai", capital: "Abu Dhabi", region: "Asia", zone: "Dubai", tz: "Asia/Dubai (GST)", offset: "+04:00", hours: 4.0, locale: "ar_AE.UTF-8", currency: "AED", num: "1,234,567.89", normX: 0.6263, normY: 0.3952, lat: "25.20° N", lon: "55.27° E"},
-        {country: "South Korea", flag: "🇰🇷", city: "Seoul", capital: "Seoul", region: "Asia", zone: "Seoul", tz: "Asia/Seoul (KST)", offset: "+09:00", hours: 9.0, locale: "ko_KR.UTF-8", currency: "₩ (KRW)", num: "1,234,567", normX: 0.8158, normY: 0.3306, lat: "37.56° N", lon: "126.97° E"},
-        {country: "Thailand", flag: "🇹🇭", city: "Bangkok", capital: "Bangkok", region: "Asia", zone: "Bangkok", tz: "Asia/Bangkok (ICT)", offset: "+07:00", hours: 7.0, locale: "th_TH.UTF-8", currency: "฿ (THB)", num: "1,234,567.89", normX: 0.7421, normY: 0.4758, lat: "13.75° N", lon: "100.50° E"},
-        {country: "Indonesia", flag: "🇮🇩", city: "Jakarta", capital: "Jakarta", region: "Asia", zone: "Jakarta", tz: "Asia/Jakarta (WIB)", offset: "+07:00", hours: 7.0, locale: "id_ID.UTF-8", currency: "Rp (IDR)", num: "1.234.567", normX: 0.7737, normY: 0.5968, lat: "6.20° S", lon: "106.84° E"},
-        {country: "Saudi Arabia", flag: "🇸🇦", city: "Riyadh", capital: "Riyadh", region: "Asia", zone: "Riyadh", tz: "Asia/Riyadh (AST)", offset: "+03:00", hours: 3.0, locale: "ar_SA.UTF-8", currency: "SAR", num: "1,234,567.89", normX: 0.6000, normY: 0.4113, lat: "24.71° N", lon: "46.67° E"},
-        {country: "United Kingdom", flag: "🇬🇧", city: "London", capital: "London", region: "Europe", zone: "London", tz: "Europe/London (GMT/BST)", offset: "+00:00", hours: 0.0, locale: "en_GB.UTF-8", currency: "£ (GBP)", num: "1,234,567.89", normX: 0.4684, normY: 0.2661, lat: "51.50° N", lon: "0.12° W"},
-        {country: "France", flag: "🇫🇷", city: "Paris", capital: "Paris", region: "Europe", zone: "Paris", tz: "Europe/Paris (CET)", offset: "+01:00", hours: 1.0, locale: "fr_FR.UTF-8", currency: "€ (EUR)", num: "1 234 567,89", normX: 0.4789, normY: 0.3065, lat: "48.85° N", lon: "2.35° E"},
-        {country: "Germany", flag: "🇩🇪", city: "Berlin", capital: "Berlin", region: "Europe", zone: "Berlin", tz: "Europe/Berlin (CET)", offset: "+01:00", hours: 1.0, locale: "de_DE.UTF-8", currency: "€ (EUR)", num: "1.234.567,89", normX: 0.5053, normY: 0.2823, lat: "52.52° N", lon: "13.40° E"},
-        {country: "Netherlands", flag: "🇳🇱", city: "Amsterdam", capital: "Amsterdam", region: "Europe", zone: "Amsterdam", tz: "Europe/Amsterdam (CET)", offset: "+01:00", hours: 1.0, locale: "nl_NL.UTF-8", currency: "€ (EUR)", num: "1.234.567,89", normX: 0.4874, normY: 0.2742, lat: "52.36° N", lon: "4.90° E"},
-        {country: "Italy", flag: "🇮🇹", city: "Rome", capital: "Rome", region: "Europe", zone: "Rome", tz: "Europe/Rome (CET)", offset: "+01:00", hours: 1.0, locale: "it_IT.UTF-8", currency: "€ (EUR)", num: "1.234.567,89", normX: 0.5000, normY: 0.3468, lat: "41.90° N", lon: "12.49° E"},
-        {country: "Spain", flag: "🇪🇸", city: "Madrid", capital: "Madrid", region: "Europe", zone: "Madrid", tz: "Europe/Madrid (CET)", offset: "+01:00", hours: 1.0, locale: "es_ES.UTF-8", currency: "€ (EUR)", num: "1.234.567,89", normX: 0.4526, normY: 0.3548, lat: "40.41° N", lon: "3.70° W"},
-        {country: "Switzerland", flag: "🇨🇭", city: "Zurich", capital: "Bern", region: "Europe", zone: "Zurich", tz: "Europe/Zurich (CET)", offset: "+01:00", hours: 1.0, locale: "de_CH.UTF-8", currency: "CHF", num: "1'234'567.89", normX: 0.4926, normY: 0.3145, lat: "47.37° N", lon: "8.54° E"},
-        {country: "Russia", flag: "🇷🇺", city: "Moscow", capital: "Moscow", region: "Europe", zone: "Moscow", tz: "Europe/Moscow (MSK)", offset: "+03:00", hours: 3.0, locale: "ru_RU.UTF-8", currency: "₽ (RUB)", num: "1 234 567,89", normX: 0.5684, normY: 0.2258, lat: "55.75° N", lon: "37.61° E"},
-        {country: "Sweden", flag: "🇸🇪", city: "Stockholm", capital: "Stockholm", region: "Europe", zone: "Stockholm", tz: "Europe/Stockholm (CET)", offset: "+01:00", hours: 1.0, locale: "sv_SE.UTF-8", currency: "kr (SEK)", num: "1 234 567,89", normX: 0.5211, normY: 0.2097, lat: "59.32° N", lon: "18.06° E"},
-        {country: "United States", flag: "🇺🇸", city: "New York", capital: "Washington, D.C.", region: "America", zone: "New York", tz: "America/New_York (EST)", offset: "-05:00", hours: -5.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.2684, normY: 0.3145, lat: "40.71° N", lon: "74.00° W"},
-        {country: "United States", flag: "🇺🇸", city: "Los Angeles", capital: "Washington, D.C.", region: "America", zone: "Los Angeles", tz: "America/Los_Angeles (PST)", offset: "-08:00", hours: -8.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.1737, normY: 0.3468, lat: "34.05° N", lon: "118.24° W"},
-        {country: "United States", flag: "🇺🇸", city: "Chicago", capital: "Washington, D.C.", region: "America", zone: "Chicago", tz: "America/Chicago (CST)", offset: "-06:00", hours: -6.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.2316, normY: 0.3145, lat: "41.87° N", lon: "87.62° W"},
-        {country: "Canada", flag: "🇨🇦", city: "Toronto", capital: "Ottawa", region: "America", zone: "Toronto", tz: "America/Toronto (EST)", offset: "-05:00", hours: -5.0, locale: "en_CA.UTF-8", currency: "$ (CAD)", num: "1,234,567.89", normX: 0.2579, normY: 0.2903, lat: "43.65° N", lon: "79.38° W"},
-        {country: "Canada", flag: "🇨🇦", city: "Vancouver", capital: "Ottawa", region: "America", zone: "Vancouver", tz: "America/Vancouver (PST)", offset: "-08:00", hours: -8.0, locale: "en_CA.UTF-8", currency: "$ (CAD)", num: "1,234,567.89", normX: 0.1684, normY: 0.2581, lat: "49.28° N", lon: "123.12° W"},
-        {country: "Brazil", flag: "🇧🇷", city: "Sao Paulo", capital: "Brasilia", region: "America", zone: "Sao Paulo", tz: "America/Sao_Paulo (BRT)", offset: "-03:00", hours: -3.0, locale: "pt_BR.UTF-8", currency: "R$ (BRL)", num: "1.234.567,89", normX: 0.3316, normY: 0.6613, lat: "23.55° S", lon: "46.63° W"},
-        {country: "Argentina", flag: "🇦🇷", city: "Buenos Aires", capital: "Buenos Aires", region: "America", zone: "Buenos Aires", tz: "America/Argentina/Buenos_Aires (ART)", offset: "-03:00", hours: -3.0, locale: "es_AR.UTF-8", currency: "$ (ARS)", num: "1.234.567,89", normX: 0.3105, normY: 0.7339, lat: "34.60° S", lon: "58.38° W"},
-        {country: "Mexico", flag: "🇲🇽", city: "Mexico City", capital: "Mexico City", region: "America", zone: "Mexico City", tz: "America/Mexico_City (CST)", offset: "-06:00", hours: -6.0, locale: "es_MX.UTF-8", currency: "$ (MXN)", num: "1,234,567.89", normX: 0.1947, normY: 0.4113, lat: "19.43° N", lon: "99.13° W"},
-        {country: "Egypt", flag: "🇪🇬", city: "Cairo", capital: "Cairo", region: "Africa", zone: "Cairo", tz: "Africa/Cairo (EET)", offset: "+02:00", hours: 2.0, locale: "ar_EG.UTF-8", currency: "EGP", num: "1,234,567.89", normX: 0.5421, normY: 0.3871, lat: "30.04° N", lon: "31.23° E"},
-        {country: "South Africa", flag: "🇿🇦", city: "Johannesburg", capital: "Pretoria", region: "Africa", zone: "Johannesburg", tz: "Africa/Johannesburg (SAST)", offset: "+02:00", hours: 2.0, locale: "en_ZA.UTF-8", currency: "R (ZAR)", num: "1 234 567,89", normX: 0.5421, normY: 0.7177, lat: "26.20° S", lon: "28.04° E"},
-        {country: "Kenya", flag: "🇰🇪", city: "Nairobi", capital: "Nairobi", region: "Africa", zone: "Nairobi", tz: "Africa/Nairobi (EAT)", offset: "+03:00", hours: 3.0, locale: "en_KE.UTF-8", currency: "KSh", num: "1,234,567.89", normX: 0.5632, normY: 0.5403, lat: "1.29° S", lon: "36.82° E"},
-        {country: "Nigeria", flag: "🇳🇬", city: "Lagos", capital: "Abuja", region: "Africa", zone: "Lagos", tz: "Africa/Lagos (WAT)", offset: "+01:00", hours: 1.0, locale: "en_NG.UTF-8", currency: "₦ (NGN)", num: "1,234,567.89", normX: 0.4789, normY: 0.5161, lat: "6.52° N", lon: "3.37° E"},
-        {country: "Morocco", flag: "🇲🇦", city: "Casablanca", capital: "Rabat", region: "Africa", zone: "Casablanca", tz: "Africa/Casablanca (WET)", offset: "+01:00", hours: 1.0, locale: "ar_MA.UTF-8", currency: "MAD", num: "1 234 567,89", normX: 0.4421, normY: 0.3790, lat: "33.57° N", lon: "7.58° W"},
-        {country: "Australia", flag: "🇦🇺", city: "Sydney", capital: "Canberra", region: "Australia", zone: "Sydney", tz: "Australia/Sydney (AEST)", offset: "+11:00", hours: 11.0, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8842, normY: 0.7339, lat: "33.86° S", lon: "151.20° E"},
-        {country: "Australia", flag: "🇦🇺", city: "Melbourne", capital: "Canberra", region: "Australia", zone: "Melbourne", tz: "Australia/Melbourne (AEST)", offset: "+11:00", hours: 11.0, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8684, normY: 0.7581, lat: "37.81° S", lon: "144.96° E"},
-        {country: "Australia", flag: "🇦🇺", city: "Perth", capital: "Canberra", region: "Australia", zone: "Perth", tz: "Australia/Perth (AWST)", offset: "+08:00", hours: 8.0, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8000, normY: 0.7177, lat: "31.95° S", lon: "115.86° E"},
-        {country: "Australia", flag: "🇦🇺", city: "Brisbane", capital: "Canberra", region: "Australia", zone: "Brisbane", tz: "Australia/Brisbane (AEST)", offset: "+10:00", hours: 10.0, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8895, normY: 0.6935, lat: "27.47° S", lon: "153.02° E"},
-        {country: "Australia", flag: "🇦🇺", city: "Adelaide", capital: "Canberra", region: "Australia", zone: "Adelaide", tz: "Australia/Adelaide (ACST)", offset: "+10:30", hours: 10.5, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8579, normY: 0.7419, lat: "34.92° S", lon: "138.60° E"},
-        {country: "New Zealand", flag: "🇳🇿", city: "Auckland", capital: "Wellington", region: "Pacific", zone: "Auckland", tz: "Pacific/Auckland (NZDT)", offset: "+13:00", hours: 13.0, locale: "en_NZ.UTF-8", currency: "$ (NZD)", num: "1,234,567.89", normX: 0.9579, normY: 0.7823, lat: "36.84° S", lon: "174.76° E"},
-        {country: "United States", flag: "🇺🇸", city: "Honolulu", capital: "Washington, D.C.", region: "Pacific", zone: "Honolulu", tz: "Pacific/Honolulu (HST)", offset: "-10:00", hours: -10.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.0737, normY: 0.4032, lat: "21.30° N", lon: "157.85° W"},
-        {country: "Fiji", flag: "🇫🇯", city: "Fiji", capital: "Suva", region: "Pacific", zone: "Fiji", tz: "Pacific/Fiji (FJT)", offset: "+12:00", hours: 12.0, locale: "en_FJ.UTF-8", currency: "FJ$", num: "1,234,567.89", normX: 0.9632, normY: 0.6129, lat: "18.14° S", lon: "178.44° E"},
+        {country: "India", flag: "🇮🇳", city: "Kolkata", capital: "New Delhi", region: "Asia", zone: "Kolkata", tz: "Asia/Kolkata", offset: "+05:30", hours: 5.5, locale: "en_IN.UTF-8", currency: "₹ (INR)", num: "1,23,456.78", normX: 0.7105, normY: 0.4274, lat: "22.57° N", lon: "88.36° E"},
+        {country: "Japan", flag: "🇯🇵", city: "Tokyo", capital: "Tokyo", region: "Asia", zone: "Tokyo", tz: "Asia/Tokyo", offset: "+09:00", hours: 9.0, locale: "ja_JP.UTF-8", currency: "¥ (JPY)", num: "1,234,567", normX: 0.8632, normY: 0.3226, lat: "35.67° N", lon: "139.65° E"},
+        {country: "China", flag: "🇨🇳", city: "Shanghai", capital: "Beijing", region: "Asia", zone: "Shanghai", tz: "Asia/Shanghai", offset: "+08:00", hours: 8.0, locale: "zh_CN.UTF-8", currency: "¥ (CNY)", num: "1,234,567.89", normX: 0.7895, normY: 0.3790, lat: "31.23° N", lon: "121.47° E"},
+        {country: "Singapore", flag: "🇸🇬", city: "Singapore", capital: "Singapore", region: "Asia", zone: "Singapore", tz: "Asia/Singapore", offset: "+08:00", hours: 8.0, locale: "en_SG.UTF-8", currency: "$ (SGD)", num: "1,234,567.89", normX: 0.7526, normY: 0.5565, lat: "1.35° N", lon: "103.82° E"},
+        {country: "United Arab Emirates", flag: "🇦🇪", city: "Dubai", capital: "Abu Dhabi", region: "Asia", zone: "Dubai", tz: "Asia/Dubai", offset: "+04:00", hours: 4.0, locale: "ar_AE.UTF-8", currency: "AED", num: "1,234,567.89", normX: 0.6263, normY: 0.3952, lat: "25.20° N", lon: "55.27° E"},
+        {country: "South Korea", flag: "🇰🇷", city: "Seoul", capital: "Seoul", region: "Asia", zone: "Seoul", tz: "Asia/Seoul", offset: "+09:00", hours: 9.0, locale: "ko_KR.UTF-8", currency: "₩ (KRW)", num: "1,234,567", normX: 0.8158, normY: 0.3306, lat: "37.56° N", lon: "126.97° E"},
+        {country: "Thailand", flag: "🇹🇭", city: "Bangkok", capital: "Bangkok", region: "Asia", zone: "Bangkok", tz: "Asia/Bangkok", offset: "+07:00", hours: 7.0, locale: "th_TH.UTF-8", currency: "฿ (THB)", num: "1,234,567.89", normX: 0.7421, normY: 0.4758, lat: "13.75° N", lon: "100.50° E"},
+        {country: "Indonesia", flag: "🇮🇩", city: "Jakarta", capital: "Jakarta", region: "Asia", zone: "Jakarta", tz: "Asia/Jakarta", offset: "+07:00", hours: 7.0, locale: "id_ID.UTF-8", currency: "Rp (IDR)", num: "1.234.567", normX: 0.7737, normY: 0.5968, lat: "6.20° S", lon: "106.84° E"},
+        {country: "Saudi Arabia", flag: "🇸🇦", city: "Riyadh", capital: "Riyadh", region: "Asia", zone: "Riyadh", tz: "Asia/Riyadh", offset: "+03:00", hours: 3.0, locale: "ar_SA.UTF-8", currency: "SAR", num: "1,234,567.89", normX: 0.6000, normY: 0.4113, lat: "24.71° N", lon: "46.67° E"},
+        {country: "United Kingdom", flag: "🇬🇧", city: "London", capital: "London", region: "Europe", zone: "London", tz: "Europe/London", offset: "+00:00", hours: 0.0, locale: "en_GB.UTF-8", currency: "£ (GBP)", num: "1,234,567.89", normX: 0.4684, normY: 0.2661, lat: "51.50° N", lon: "0.12° W"},
+        {country: "France", flag: "🇫🇷", city: "Paris", capital: "Paris", region: "Europe", zone: "Paris", tz: "Europe/Paris", offset: "+01:00", hours: 1.0, locale: "fr_FR.UTF-8", currency: "€ (EUR)", num: "1 234 567,89", normX: 0.4789, normY: 0.3065, lat: "48.85° N", lon: "2.35° E"},
+        {country: "Germany", flag: "🇩🇪", city: "Berlin", capital: "Berlin", region: "Europe", zone: "Berlin", tz: "Europe/Berlin", offset: "+01:00", hours: 1.0, locale: "de_DE.UTF-8", currency: "€ (EUR)", num: "1.234.567,89", normX: 0.5053, normY: 0.2823, lat: "52.52° N", lon: "13.40° E"},
+        {country: "Netherlands", flag: "🇳🇱", city: "Amsterdam", capital: "Amsterdam", region: "Europe", zone: "Amsterdam", tz: "Europe/Amsterdam", offset: "+01:00", hours: 1.0, locale: "nl_NL.UTF-8", currency: "€ (EUR)", num: "1.234.567,89", normX: 0.4874, normY: 0.2742, lat: "52.36° N", lon: "4.90° E"},
+        {country: "Italy", flag: "🇮🇹", city: "Rome", capital: "Rome", region: "Europe", zone: "Rome", tz: "Europe/Rome", offset: "+01:00", hours: 1.0, locale: "it_IT.UTF-8", currency: "€ (EUR)", num: "1.234.567,89", normX: 0.5000, normY: 0.3468, lat: "41.90° N", lon: "12.49° E"},
+        {country: "Spain", flag: "🇪🇸", city: "Madrid", capital: "Madrid", region: "Europe", zone: "Madrid", tz: "Europe/Madrid", offset: "+01:00", hours: 1.0, locale: "es_ES.UTF-8", currency: "€ (EUR)", num: "1.234.567,89", normX: 0.4526, normY: 0.3548, lat: "40.41° N", lon: "3.70° W"},
+        {country: "Switzerland", flag: "🇨🇭", city: "Zurich", capital: "Bern", region: "Europe", zone: "Zurich", tz: "Europe/Zurich", offset: "+01:00", hours: 1.0, locale: "de_CH.UTF-8", currency: "CHF", num: "1'234'567.89", normX: 0.4926, normY: 0.3145, lat: "47.37° N", lon: "8.54° E"},
+        {country: "Russia", flag: "🇷🇺", city: "Moscow", capital: "Moscow", region: "Europe", zone: "Moscow", tz: "Europe/Moscow", offset: "+03:00", hours: 3.0, locale: "ru_RU.UTF-8", currency: "₽ (RUB)", num: "1 234 567,89", normX: 0.5684, normY: 0.2258, lat: "55.75° N", lon: "37.61° E"},
+        {country: "Sweden", flag: "🇸🇪", city: "Stockholm", capital: "Stockholm", region: "Europe", zone: "Stockholm", tz: "Europe/Stockholm", offset: "+01:00", hours: 1.0, locale: "sv_SE.UTF-8", currency: "kr (SEK)", num: "1 234 567,89", normX: 0.5211, normY: 0.2097, lat: "59.32° N", lon: "18.06° E"},
+        {country: "United States", flag: "🇺🇸", city: "New York", capital: "Washington, D.C.", region: "America", zone: "New York", tz: "America/New_York", offset: "-05:00", hours: -5.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.2684, normY: 0.3145, lat: "40.71° N", lon: "74.00° W"},
+        {country: "United States", flag: "🇺🇸", city: "Los Angeles", capital: "Washington, D.C.", region: "America", zone: "Los Angeles", tz: "America/Los_Angeles", offset: "-08:00", hours: -8.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.1737, normY: 0.3468, lat: "34.05° N", lon: "118.24° W"},
+        {country: "United States", flag: "🇺🇸", city: "Chicago", capital: "Washington, D.C.", region: "America", zone: "Chicago", tz: "America/Chicago", offset: "-06:00", hours: -6.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.2316, normY: 0.3145, lat: "41.87° N", lon: "87.62° W"},
+        {country: "Canada", flag: "🇨🇦", city: "Toronto", capital: "Ottawa", region: "America", zone: "Toronto", tz: "America/Toronto", offset: "-05:00", hours: -5.0, locale: "en_CA.UTF-8", currency: "$ (CAD)", num: "1,234,567.89", normX: 0.2579, normY: 0.2903, lat: "43.65° N", lon: "79.38° W"},
+        {country: "Canada", flag: "🇨🇦", city: "Vancouver", capital: "Ottawa", region: "America", zone: "Vancouver", tz: "America/Vancouver", offset: "-08:00", hours: -8.0, locale: "en_CA.UTF-8", currency: "$ (CAD)", num: "1,234,567.89", normX: 0.1684, normY: 0.2581, lat: "49.28° N", lon: "123.12° W"},
+        {country: "Brazil", flag: "🇧🇷", city: "Sao Paulo", capital: "Brasilia", region: "America", zone: "Sao Paulo", tz: "America/Sao_Paulo", offset: "-03:00", hours: -3.0, locale: "pt_BR.UTF-8", currency: "R$ (BRL)", num: "1.234.567,89", normX: 0.3316, normY: 0.6613, lat: "23.55° S", lon: "46.63° W"},
+        {country: "Argentina", flag: "🇦🇷", city: "Buenos Aires", capital: "Buenos Aires", region: "America", zone: "Buenos Aires", tz: "America/Argentina/Buenos_Aires", offset: "-03:00", hours: -3.0, locale: "es_AR.UTF-8", currency: "$ (ARS)", num: "1.234.567,89", normX: 0.3105, normY: 0.7339, lat: "34.60° S", lon: "58.38° W"},
+        {country: "Mexico", flag: "🇲🇽", city: "Mexico City", capital: "Mexico City", region: "America", zone: "Mexico City", tz: "America/Mexico_City", offset: "-06:00", hours: -6.0, locale: "es_MX.UTF-8", currency: "$ (MXN)", num: "1,234,567.89", normX: 0.1947, normY: 0.4113, lat: "19.43° N", lon: "99.13° W"},
+        {country: "Egypt", flag: "🇪🇬", city: "Cairo", capital: "Cairo", region: "Africa", zone: "Cairo", tz: "Africa/Cairo", offset: "+02:00", hours: 2.0, locale: "ar_EG.UTF-8", currency: "EGP", num: "1,234,567.89", normX: 0.5421, normY: 0.3871, lat: "30.04° N", lon: "31.23° E"},
+        {country: "South Africa", flag: "🇿🇦", city: "Johannesburg", capital: "Pretoria", region: "Africa", zone: "Johannesburg", tz: "Africa/Johannesburg", offset: "+02:00", hours: 2.0, locale: "en_ZA.UTF-8", currency: "R (ZAR)", num: "1 234 567,89", normX: 0.5421, normY: 0.7177, lat: "26.20° S", lon: "28.04° E"},
+        {country: "Kenya", flag: "🇰🇪", city: "Nairobi", capital: "Nairobi", region: "Africa", zone: "Nairobi", tz: "Africa/Nairobi", offset: "+03:00", hours: 3.0, locale: "en_KE.UTF-8", currency: "KSh", num: "1,234,567.89", normX: 0.5632, normY: 0.5403, lat: "1.29° S", lon: "36.82° E"},
+        {country: "Nigeria", flag: "🇳🇬", city: "Lagos", capital: "Abuja", region: "Africa", zone: "Lagos", tz: "Africa/Lagos", offset: "+01:00", hours: 1.0, locale: "en_NG.UTF-8", currency: "₦ (NGN)", num: "1,234,567.89", normX: 0.4789, normY: 0.5161, lat: "6.52° N", lon: "3.37° E"},
+        {country: "Morocco", flag: "🇲🇦", city: "Casablanca", capital: "Rabat", region: "Africa", zone: "Casablanca", tz: "Africa/Casablanca", offset: "+01:00", hours: 1.0, locale: "ar_MA.UTF-8", currency: "MAD", num: "1 234 567,89", normX: 0.4421, normY: 0.3790, lat: "33.57° N", lon: "7.58° W"},
+        {country: "Australia", flag: "🇦🇺", city: "Sydney", capital: "Canberra", region: "Australia", zone: "Sydney", tz: "Australia/Sydney", offset: "+10:00", hours: 10.0, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8842, normY: 0.7339, lat: "33.86° S", lon: "151.20° E"},
+        {country: "Australia", flag: "🇦🇺", city: "Melbourne", capital: "Canberra", region: "Australia", zone: "Melbourne", tz: "Australia/Melbourne", offset: "+10:00", hours: 10.0, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8684, normY: 0.7581, lat: "37.81° S", lon: "144.96° E"},
+        {country: "Australia", flag: "🇦🇺", city: "Perth", capital: "Canberra", region: "Australia", zone: "Perth", tz: "Australia/Perth", offset: "+08:00", hours: 8.0, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8000, normY: 0.7177, lat: "31.95° S", lon: "115.86° E"},
+        {country: "Australia", flag: "🇦🇺", city: "Brisbane", capital: "Canberra", region: "Australia", zone: "Brisbane", tz: "Australia/Brisbane", offset: "+10:00", hours: 10.0, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8895, normY: 0.6935, lat: "27.47° S", lon: "153.02° E"},
+        {country: "Australia", flag: "🇦🇺", city: "Adelaide", capital: "Canberra", region: "Australia", zone: "Adelaide", tz: "Australia/Adelaide", offset: "+09:30", hours: 9.5, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8579, normY: 0.7419, lat: "34.92° S", lon: "138.60° E"},
+        {country: "New Zealand", flag: "🇳🇿", city: "Auckland", capital: "Wellington", region: "Pacific", zone: "Auckland", tz: "Pacific/Auckland", offset: "+12:00", hours: 12.0, locale: "en_NZ.UTF-8", currency: "$ (NZD)", num: "1,234,567.89", normX: 0.9579, normY: 0.7823, lat: "36.84° S", lon: "174.76° E"},
+        {country: "United States", flag: "🇺🇸", city: "Honolulu", capital: "Washington, D.C.", region: "Pacific", zone: "Honolulu", tz: "Pacific/Honolulu", offset: "-10:00", hours: -10.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.0737, normY: 0.4032, lat: "21.30° N", lon: "157.85° W"},
+        {country: "Fiji", flag: "🇫🇯", city: "Fiji", capital: "Suva", region: "Pacific", zone: "Fiji", tz: "Pacific/Fiji", offset: "+12:00", hours: 12.0, locale: "en_FJ.UTF-8", currency: "FJ$", num: "1,234,567.89", normX: 0.9632, normY: 0.6129, lat: "18.14° S", lon: "178.44° E"},
         {country: "Guam", flag: "🇬🇺", city: "Guam", capital: "Hagåtña", region: "Pacific", zone: "Guam", tz: "Pacific/Guam (ChST)", offset: "+10:00", hours: 10.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.8947, normY: 0.4758, lat: "13.44° N", lon: "144.79° E"}
     ]
 
@@ -149,7 +149,7 @@ Window {
         root.markerNormX = c.normX
         root.markerNormY = c.normY
         root.markerInitialized = true
-        root.updateCityClock()
+        root.updateCityClock(new Date())
         if (c.country === "Germany" || c.country === "Switzerland") root.setKeyboardLayout("German (QWERTZ)")
         else if (c.country === "France") root.setKeyboardLayout("French (AZERTY)")
         else if (c.country === "Spain") root.setKeyboardLayout("Spanish")
@@ -177,11 +177,10 @@ Window {
         return best
     }
 
-    function updateCityClock() {
-        var date = new Date()
-        var utc = date.getTime() + (date.getTimezoneOffset() * 60000)
-        var cityDate = new Date(utc + (3600000 * root.selectedOffsetHours))
-        root.selectedCityLocalTime = Qt.formatTime(cityDate, "hh:mm:ss AP")
+    function updateCityClock(date) {
+        // shortcut: QML has no Intl time-zone formatter, use a standard offset until the preview can use IANA formatting.
+        const standardTime = new Date(date.getTime() + root.selectedOffsetHours * 3600000)
+        root.selectedCityStandardTime = standardTime.toISOString().slice(11, 19)
     }
 
     // Form data: Section 3 (Keyboard Dynamic Layout Models)
@@ -632,7 +631,7 @@ function setKeyboardLayout(layoutName) {
         "[INFO] Formatting Root partition (/) as Btrfs with zstd compression...",
         "[INFO] Creating subvolumes: @, @home, @var, @snapshots...",
         "[INFO] Mounting subvolumes to /tmp/calamares-root...",
-        "[INFO] Unpacking system image: /run/archiso/bootmnt/arch/x86_64/airootfs.sfs...",
+        "[INFO] Copying the read-only system image from /run/archiso/airootfs...",
         "[INFO] Extracted 42,914 filesystem objects into target root.",
         "[INFO] Setting locale en_IN.UTF-8 and console keymap us...",
         "[INFO] Creating user 'umbrella' with supplementary groups: wheel, audio, video, storage...",
@@ -657,7 +656,7 @@ function setKeyboardLayout(layoutName) {
         onTriggered: {
             var date = new Date()
             root.currentClockString = Qt.formatTime(date, "hh:mm:ss AP")
-            root.updateCityClock()
+            root.updateCityClock(date)
         }
     }
 
@@ -1406,7 +1405,7 @@ function setKeyboardLayout(layoutName) {
                                         RowLayout {
                                             Layout.fillWidth: true
                                             Text {
-                                                text: "LOCAL TIME: " + root.selectedCityLocalTime
+                                                text: "STANDARD TIME: " + root.selectedCityStandardTime
                                                 font.pixelSize: 10
                                                 font.bold: true
                                                 font.family: "Monospace"
