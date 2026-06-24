@@ -1,46 +1,71 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Umbrella OS - Pre-flight QEMU ISO Verification Script
-# Usage: ./scripts/run-qemu.sh [uefi|bios] [iso_path]
-# ==============================================================================
-
-set -e
+# Usage: ./scripts/run-qemu.sh [uefi|bios] [ISO or -] [QCOW2 disk]
+set -euo pipefail
 
 MODE="${1:-uefi}"
-ISO_PATH="${2:-./out/umbrella-os-1.0.0-x86_64.iso}"
-RAM="4096"
-CPUS="4"
+ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+ISO_PATH="${2:-$ROOT_DIR/out/umbrella-os-1.0.0-x86_64.iso}"
+DISK="${3:-}"
 
-if [ ! -f "$ISO_PATH" ]; then
-    echo -e "\e[31m[ERROR] ISO image not found at '$ISO_PATH'\e[0m"
-    echo -e "\e[33mPlease compile the ISO first using:\e[0m"
-    echo "  sudo mkarchiso -v -w /tmp/archiso-tmp -o ./out ./archiso"
+if [[ $# -gt 3 || ( "$MODE" != uefi && "$MODE" != bios ) ]]; then
+    printf 'Usage: %s [uefi|bios] [ISO or -] [QCOW2 disk]\n' "$0" >&2
+    exit 2
+fi
+if [[ "$ISO_PATH" != - && ! -f "$ISO_PATH" ]]; then
+    printf 'ISO image not found: %s\n' "$ISO_PATH" >&2
+    exit 1
+fi
+if [[ ( "$ISO_PATH" == - || -n "$DISK" ) && ! -f "$DISK" ]]; then
+    printf 'An existing QCOW2 disk image is required: %s\n' "$DISK" >&2
     exit 1
 fi
 
-echo -e "\e[34m[INFO] Launching Umbrella OS in QEMU VM ($MODE mode)..."
-echo -e "[INFO] ISO: $ISO_PATH | RAM: ${RAM}MB | CPUs: $CPUS\e[0m"
-
 qemu_args=(
-    qemu-system-x86_64
-    -enable-kvm
-    -m "$RAM"
-    -smp "$CPUS"
-    -cdrom "$ISO_PATH"
-    -vga virtio
-    -display default,show-cursor
+    -machine q35,accel=kvm:tcg
+    -m 4096
+    -smp 4
+    -device ich9-intel-hda
+    -device hda-output
 )
 
-if [ "$MODE" == "uefi" ]; then
-    if [ -f "/usr/share/edk2-ovmf/x64/OVMF_CODE.fd" ]; then
-        qemu_args+=(-drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2-ovmf/x64/OVMF_CODE.fd)
-    elif [ -f "/usr/share/ovmf/x64/OVMF_CODE.fd" ]; then
-        qemu_args+=(-drive if=pflash,format=raw,readonly=on,file=/usr/share/ovmf/x64/OVMF_CODE.fd)
-    else
-        echo -e "\e[33m[WARNING] OVMF firmware file not found in standard paths. Falling back to BIOS mode.\e[0m"
-    fi
+if [[ "$ISO_PATH" != - ]]; then
+    qemu_args+=(-cdrom "$ISO_PATH" -boot once=d)
+fi
+if [[ -n "$DISK" ]]; then
+    qemu_args+=(-drive "if=virtio,format=qcow2,file=${DISK//,/,,}")
 fi
 
-echo -e "\e[32m[EXEC] ${qemu_args[*]}\e[0m"
-exec "${qemu_args[@]}"
+if [[ "$MODE" == uefi ]]; then
+    OVMF_CODE="${OVMF_CODE:-/usr/share/edk2/x64/OVMF_CODE.4m.fd}"
+    OVMF_VARS="${OVMF_VARS:-/usr/share/edk2/x64/OVMF_VARS.4m.fd}"
+    if [[ ! -r "$OVMF_CODE" || ! -r "$OVMF_VARS" ]]; then
+        printf 'UEFI requires both OVMF firmware files. Install edk2-ovmf or set OVMF_CODE and OVMF_VARS.\n' >&2
+        exit 1
+    fi
 
+    if [[ -n "$DISK" ]]; then
+        vars_file="$DISK.ovmf-vars.fd"
+        if [[ ! -e "$vars_file" && ! -L "$vars_file" ]]; then
+            temp_vars=$(mktemp -- "${DISK}.ovmf.XXXXXXXX")
+            trap 'rm -f -- "$temp_vars"' EXIT
+            cp -- "$OVMF_VARS" "$temp_vars"
+            ln -T -- "$temp_vars" "$vars_file"
+        fi
+        if [[ ! -f "$vars_file" || -L "$vars_file" ]]; then
+            printf 'Invalid UEFI variable store: %s\n' "$vars_file" >&2
+            exit 1
+        fi
+    else
+        temp_vars=$(mktemp)
+        trap 'rm -f -- "$temp_vars"' EXIT
+        cp -- "$OVMF_VARS" "$temp_vars"
+        vars_file="$temp_vars"
+    fi
+    qemu_args+=(
+        -drive "if=pflash,unit=0,format=raw,readonly=on,file=${OVMF_CODE//,/,,}"
+        -drive "if=pflash,unit=1,format=raw,file=${vars_file//,/,,}"
+    )
+fi
+
+printf 'Launching Umbrella OS in %s mode\n' "$MODE"
+qemu-system-x86_64 "${qemu_args[@]}"
