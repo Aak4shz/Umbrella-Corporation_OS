@@ -1,3 +1,10 @@
-Defaults node
-defaults.ctl.card %card%;
-defaults.pcm.card %card%;
+# Speakup runs on the live console without a PipeWire session.
+pcm.!default {
+    type plug
+    slave.pcm "hw:%card%,0"
+}
+
+ctl.!default {
+    type hw
+    card %card%
+}
