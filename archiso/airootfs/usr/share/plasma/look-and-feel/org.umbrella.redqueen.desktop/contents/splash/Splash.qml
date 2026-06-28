@@ -34,8 +34,10 @@ Item {
             fadeInAnim.start()
         }
 
-        NumberAnimation on opacity {
+        NumberAnimation {
             id: fadeInAnim
+            target: splashAnimation
+            property: "opacity"
             from: 0.0
             to: 1.0
             duration: 400
