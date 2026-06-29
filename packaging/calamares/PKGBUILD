@@ -1,0 +1,41 @@
+pkgname=calamares
+pkgver=3.4.2
+pkgrel=1
+pkgdesc='Distribution-independent graphical system installer'
+arch=('x86_64')
+url='https://codeberg.org/Calamares/calamares'
+license=('GPL-3.0-or-later')
+depends=('icu' 'kconfig' 'kcoreaddons' 'ki18n' 'kpmcore' 'kwidgetsaddons' 'libpwquality' 'libxcrypt'
+         'python' 'qt6-declarative' 'qt6-svg' 'yaml-cpp')
+makedepends=('cmake' 'extra-cmake-modules' 'libglvnd' 'ninja' 'pybind11' 'qt6-tools')
+optdepends=('ckbcomp: compile console keymaps')
+options=('!debug')
+source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('733bbbb00dc9f84874bd5c22960952f317ea2537565431179fa2152b2fbfdccc')
+
+prepare() {
+    # The bundled pybind11 2.11 predates Arch's current Python.
+    sed -i 's@add_subdirectory(3rdparty/pybind11)@find_package(pybind11 CONFIG REQUIRED)@' \
+        "$pkgname-$pkgver/CMakeLists.txt"
+}
+
+build() {
+    cmake -S "$pkgname-$pkgver" -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_TESTING=OFF -DBUILD_CRASH_REPORTING=OFF -DINSTALL_POLKIT=OFF
+    cmake --build build
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+    rm -- "$pkgdir/usr/share/applications/calamares.desktop"
+    local module
+    for module in bootloader finished fstab grubcfg initcpio initcpiocfg keyboard locale localecfg \
+                  machineid mount networkcfg packages partition services-systemd shellprocess summary \
+                  umount unpackfs users welcome; do
+        if [[ ! -f "$pkgdir/usr/lib/calamares/modules/$module/module.desc" ]]; then
+            printf 'Missing Calamares module: %s\n' "$module" >&2
+            return 1
+        fi
+    done
+}
