@@ -8,10 +8,10 @@
 | **Base Distribution** | Arch Linux (Rolling Base) |
 | **Build Framework** | Archiso (Declarative Bootstrap & SquashFS Compression) |
 | **Target Version** | `1.0.0-RELEASE` |
-| **Desktop Environment** | KDE Plasma 6 on Wayland / X11 |
+| **Desktop Environment** | KDE Plasma 6 on Wayland |
 | **Visual Architecture** | Red Queen Dark Theme (`#0A0A0A` Canvas / `#CC0000` Accent) |
-| **Default Live User** | `umbrella` (Password: `umbrella`, Passwordless Sudo) |
-| **Compiled ISO Output** | `out/umbrella-os-1.0.0-x86_64.iso` (4.24 GB) |
+| **Default Live User** | `umbrella`, local autologin with password login disabled |
+| **ISO Output** | `out/umbrella-os-1.0.0-x86_64.iso` |
 
 ---
 
@@ -19,7 +19,7 @@
 
 Umbrella OS is an autonomous, bootable Linux workstation distribution engineered for software developers, systems engineers, and artificial intelligence researchers. Compiled using the `archiso` pipeline, the operating system delivers a complete, zero-configuration runtime out-of-the-box, eliminating the setup friction associated with vanilla Linux installations.
 
-The operating system combines a dark aesthetic inspired by the fictional Umbrella Corporation and the Red Queen AI with a pre-configured software development stack (Java 21 LTS, Python 3.12, Docker, Ollama local inference, Aider pair-programming, and VS Code).
+The operating system combines a dark aesthetic inspired by the fictional Umbrella Corporation and the Red Queen AI with Java 21 LTS, Python, Docker, Ollama, OpenCode, and Code - OSS.
 
 ```mermaid
 flowchart TD
@@ -38,9 +38,9 @@ flowchart TD
     end
 
     subgraph Integrated Developer Workstation
-        I --> J[Zsh Shell + Powerlevel10k + Fastfetch HUD]
-        I --> K[Java 21 LTS + Python 3.12 ML Stack + Docker]
-        I --> L[Local Ollama Engine + Aider CLI on Port 11434]
+        I --> J[Zsh Shell + Fastfetch HUD]
+        I --> K[Java 21 LTS + Python ML Stack + Docker]
+        I --> L[Local Ollama Engine + OpenCode]
     end
 ```
 
@@ -50,19 +50,21 @@ flowchart TD
 
 ### 2.1 Compiling the ISO from Source
 
-Ensure you are running on an Arch Linux host machine with `archiso` and `git` installed:
+Build as a regular user with sudo access on a fully updated x86-64 Arch Linux host.
 
 ```bash
 # 1. Install prerequisites on host
-sudo pacman -S --needed archiso git qemu-full edk2-ovmf
+sudo pacman -Syu --needed archiso base-devel devtools edk2-ovmf git gnupg grub qemu-desktop
 
 # 2. Clone repository
 git clone https://github.com/Aak4shz/Umbrella-Corporation_OS.git
 cd Umbrella-Corporation_OS
 
 # 3. Build the ISO image
-sudo mkarchiso -v -w /tmp/archiso-tmp -o ./out ./archiso
+./scripts/build-iso.sh
 ```
+
+The build compiles the pinned Calamares and ckbcomp sources in a clean Arch chroot. It signs both packages for a temporary build repository and uses a separate Pacman keyring. Allow disk space for the chroot, package cache, and ISO workspace under `work/`.
 
 ### 2.2 Virtual Machine Testing
 
@@ -75,6 +77,8 @@ Test the generated ISO immediately using the included pre-flight QEMU runner:
 # Launch in BIOS legacy mode
 ./scripts/run-qemu.sh bios
 ```
+
+For release verification, follow the [install and reboot checklist](docs/RELEASE_VERIFICATION.md).
 
 ### 2.3 Flashing to Physical USB Storage
 
@@ -103,20 +107,21 @@ Umbrella OS features a modular documentation suite. Refer to the specialized doc
 
 ---
 
-## 4. Live Session Environment and Credentials
+## 4. Live Session and Installed Accounts
 
 When booted into the live environment, Umbrella OS automatically signs into the desktop session:
 
 | Parameter | Value / Setting |
 | :--- | :--- |
 | **Live Username** | `umbrella` |
-| **Live Password** | `umbrella` |
-| **Root Password** | `umbrella` |
-| **Sudo Privileges** | Full passwordless sudo (`ALL=(ALL:ALL) NOPASSWD: ALL`) |
-| **Display Session** | KDE Plasma 6 (Wayland with X11 fallback) |
+| **Password Login** | Disabled for the live `umbrella` and root accounts |
+| **Live Sudo** | Limited to launching the graphical installer |
+| **Display Session** | KDE Plasma 6 on Wayland |
 | **Audio Subsystem** | PipeWire + WirePlumber (Low-latency audio) |
-| **Default Shell** | Zsh 5.9 + Oh-My-Zsh + Powerlevel10k |
+| **Default Shell** | Zsh with completion, autosuggestions, and syntax highlighting |
 | **Default Terminal** | Konsole (`Red Queen` profile with 88% opacity blur) |
+
+The installer creates the account you choose. The installed administrator uses their own password for sudo. The installed session uses Plasma's standard lock screen.
 
 ---
 
@@ -125,7 +130,7 @@ When booted into the live environment, Umbrella OS automatically signs into the 
 ```mermaid
 graph LR
     subgraph Core Operating System
-        OS1[Linux LTS Kernel]
+        OS1[Arch Linux Kernel]
         OS2[Systemd Init]
         OS3[PipeWire Audio]
         OS4[NetworkManager / iwd]
@@ -140,27 +145,26 @@ graph LR
 
     subgraph Developer & AI Runtime
         DEV1[OpenJDK 21 LTS + Maven + Gradle]
-        DEV2[Python 3.12 + ML Libraries]
+        DEV2[Python + ML Libraries]
         DEV3[Docker Container Engine]
         DEV4[Ollama Local AI on Port 11434]
-        DEV5[Aider CLI Pair Programmer]
-        DEV6[Visual Studio Code + One Dark Pro]
+        DEV5[OpenCode]
+        DEV6[Code OSS]
     end
 ```
 
 ### 5.1 Software Engineering Tooling
 * **Java Stack:** OpenJDK 21 LTS pre-configured with `JAVA_HOME`, Maven (`mvn`), and Gradle.
-* **Python Stack:** Python 3.12 with `pip`, `virtualenv`, and core scientific packages (`numpy`, `pandas`, `torch`, `transformers`, `fastapi`, `uvicorn`).
-* **Containerization:** Docker 27.x engine pre-installed with user socket permissions.
-* **Code Editors:** Visual Studio Code with pre-configured settings (`One Dark Pro`, JetBrains Mono ligatures, smooth block cursor, bracket pairing), Neovim, and Nano.
+* **Python Stack:** Arch's current Python with `pip`, `virtualenv`, NumPy, pandas, PyTorch, FastAPI, and Uvicorn.
+* **Containerization:** Docker with Compose and Buildx. Use sudo for system Docker administration or configure rootless Docker.
+* **Code Editor:** Code - OSS with JetBrains Mono ligatures and editor preferences.
 
 ### 5.2 Local Artificial Intelligence Engine
-* **Ollama Daemon:** Pre-installed systemd service (`ollama.service`) exposing local REST endpoints at `http://127.0.0.1:11434`.
-* **Aider CLI:** Terminal pair-programmer pre-configured (`.config/aider/.aider.conf.yml`) to communicate directly with local Ollama model instances.
-* **OpenCode CLI:** The open-source autonomous coding agent pre-configured (`.config/opencode/config.json`) with local Ollama backends.
+* **Ollama:** The installed system enables `ollama.service` on `127.0.0.1:11434`. Download a model before first use.
+* **OpenCode:** The user configuration at `~/.config/opencode/opencode.json` selects Ollama's `llama3.2:latest` model.
 
 ### 5.3 Privacy and Secure Communication
-* **Encrypted Communication Tools:** Signal Desktop, Element (Matrix), Session Messenger, SimpleX Chat, and Briar offline mesh communicator.
+* **Encrypted Communication Tools:** Signal Desktop and Element (Matrix).
 
 ---
 
@@ -188,7 +192,7 @@ Umbrella-Corporation_OS/
 |   |-- prd.md                         # Product Requirements Document
 |   \-- rules.md                       # Engineering Standards & Anti-Patterns
 |-- out/                               # Compiled Distribution Output
-|   \-- umbrella-os-1.0.0-x86_64.iso   # Bootable ISO Binary (4.24 GB)
+|   \-- umbrella-os-1.0.0-x86_64.iso   # Bootable ISO
 |-- scripts/                           # Automation & Verification Scripts
 |   \-- run-qemu.sh                    # QEMU Virtual Machine Test Script
 \-- work/                              # Archiso Temporary Build Cache
@@ -200,6 +204,6 @@ Umbrella-Corporation_OS/
 
 * **Base Framework:** Built on [Arch Linux](https://archlinux.org/) using the `archiso` tooling.
 * **Desktop Environment:** [KDE Plasma](https://kde.org/plasma-desktop/) and [KWin](https://invent.kde.org/plasma/kwin).
-* **Terminal & Shell:** [Oh My Zsh](https://ohmyz.sh/), [Powerlevel10k](https://github.com/romkatv/powerlevel10k), and [Fastfetch](https://github.com/fastfetch-cli/fastfetch).
+* **Terminal & Shell:** [Zsh](https://www.zsh.org/) and [Fastfetch](https://github.com/fastfetch-cli/fastfetch).
 * **Typography:** [JetBrains Mono](https://www.jetbrains.com/lp/mono/) and [Roboto](https://fonts.google.com/specimen/Roboto).
 * **Design Theme:** Red Queen Interface inspired by the Umbrella Corporation aesthetic from the *Resident Evil* universe.
