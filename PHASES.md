@@ -52,7 +52,7 @@ mindmap
       KDE Plasma 6 Shell
       KWin Gaussian Blur 8px
       Konsole RedQueen Profile
-      Zsh + Powerlevel10k + Fastfetch HUD
+      Zsh + Fastfetch HUD
       Java 21 LTS + Python 3 ML + Docker + Ollama
     Theming Hardening & Live Tooling
       org.umbrella.redqueen.desktop Global Theme
@@ -108,29 +108,29 @@ mindmap
 > **Goal:** Build the zero-configuration user environment within `/etc/skel/` so every account automatically inherits the Red Queen desktop.
 
 * **Modules & Tasks:**
-  - [x] Custom `.zshrc` shell profile with Oh-My-Zsh plugins (`zsh-syntax-highlighting`, `zsh-autosuggestions`).
+  - [x] Custom `.zshrc` shell profile with packaged plugins (`zsh-syntax-highlighting`, `zsh-autosuggestions`).
   - [x] Custom ASCII MOTD Banner displaying Umbrella Corporation access controls upon terminal launch.
   - [x] Fastfetch system information overlay with custom logo and color scheme (`.config/fastfetch/`).
   - [x] Konsole terminal profile `RedQueen.profile` with dark-red palette, 88% opacity, and JetBrains Mono font.
-  - [x] Powerlevel10k prompt configuration (`.p10k.zsh`) with Red Queen crimson palette.
+  - [x] Optional Powerlevel10k prompt template (`.p10k.zsh`) with Red Queen crimson palette.
   - [x] KDE Plasma Red Queen color scheme (`.config/kdeglobals`, `.config/color-schemes/RedQueen.colors`).
   - [x] VS Code default configuration & runtime preferences (`.config/Code/User/settings.json`).
-  - [x] Aider AI CLI configuration pre-pointed to local Ollama (`.config/aider/.aider.conf.yml`).
+  - [x] OpenCode configuration selecting local Ollama (`.config/opencode/opencode.json`).
 * **Key Deliverables:** `/etc/skel/.zshrc`, `/etc/skel/.p10k.zsh`, `/etc/skel/.config/`, Konsole, Plasma, and VS Code configs.
 * **Status:** `[COMPLETED]` (100%)
 
 ---
 
 ### Phase 5: Developer Stack & Local AI Integration
-> **Goal:** Bundle out-of-the-box development runtimes (Java, Python, Docker) and local LLM tooling (Ollama, Aider, OpenCode).
+> **Goal:** Bundle out-of-the-box development runtimes (Java, Python, Docker) and local LLM tooling (Ollama and OpenCode).
 
 * **Modules & Tasks:**
   - [x] Configure Java 21 LTS environment variables (`JAVA_HOME`) and pre-integrate build tools.
-  - [x] Configure Python 3 ML stack (`numpy`, `pandas`, `torch`, `transformers`, `fastapi`) via system packages.
-  - [x] Configure Docker engine auto-start service and populate user group permissions (`docker`).
+  - [x] Configure Python 3 ML stack (`numpy`, `pandas`, `torch`, `fastapi`) via system packages.
+  - [x] Configure Docker engine auto-start service for the installed system.
   - [x] Integrate local AI inference service (`ollama.service`) and define default model execution scripts.
-  - [x] Configure Aider pair-programming CLI config (`.aider.conf.yml`) pre-pointed to local Ollama API endpoints.
-* **Key Deliverables:** Systemd service links, `.aider.conf.yml`, environment exports in `.zshrc`.
+  - [x] Configure OpenCode to use the local Ollama endpoint.
+* **Key Deliverables:** Installed systemd service settings, OpenCode configuration, environment exports in `.zshrc`.
 * **Status:** `[COMPLETED]` (100%)
 
 ---
@@ -155,7 +155,7 @@ mindmap
 * **Modules & Tasks:**
   - [x] Pre-flight QA Audit: Verified `airootfs` tree, `/etc/skel` provisioning, package manifests, and `profiledef.sh` permissions.
   - [x] Created VM test runner utility (`scripts/run-qemu.sh`) supporting UEFI (OVMF) and BIOS boot verification.
-  - [x] Execute `mkarchiso -v -w ./work -o ./out ./archiso` on host system.
+  - [ ] Rebuild using `./scripts/build-iso.sh` and record the [release checks](docs/RELEASE_VERIFICATION.md).
   - [x] Generate output ISO artifact ([`out/umbrella-os-1.0.0-x86_64.iso`](file:///home/aakash/Code/CODE-SOURCE/Umbrella-Corporation_OS/out/umbrella-os-1.0.0-x86_64.iso) - 4.0 GB).
   - [x] Validate QEMU boot launch under UEFI and BIOS modes.
 * **Key Deliverables:** [`out/umbrella-os-1.0.0-x86_64.iso`](file:///home/aakash/Code/CODE-SOURCE/Umbrella-Corporation_OS/out/umbrella-os-1.0.0-x86_64.iso) (4.0 GB), [`scripts/run-qemu.sh`](file:///home/aakash/Code/CODE-SOURCE/Umbrella-Corporation_OS/scripts/run-qemu.sh).
@@ -239,8 +239,7 @@ Use these deterministic scripts to test and preview all visual subsystems on dem
 
 1. **Final ISO Recompilation:** Rebuild the release ISO image with all updated Plymouth, SDDM, video splash, lock screen, and GTK assets:
    ```bash
-   sudo rm -rf /tmp/archiso-tmp ./work
-   sudo mkarchiso -v -w /tmp/archiso-tmp -o ./out ./archiso
+   ./scripts/build-iso.sh
    ```
 2. **VM Full Boot Verification:** Test the complete end-to-end boot sequence (GRUB -> Plymouth -> SDDM -> Splash -> Plasma Desktop) in QEMU VM.
 3. **Viva Voce Defense Walkthrough:** Review architecture blueprints in [`docs/RED_QUEEN_THEME_ARCHITECTURE.md`](file:///home/aakash/Code/CODE-SOURCE/Umbrella-Corporation_OS/docs/RED_QUEEN_THEME_ARCHITECTURE.md) and [`docs/VIVA_PREPARATION.md`](file:///home/aakash/Code/CODE-SOURCE/Umbrella-Corporation_OS/docs/VIVA_PREPARATION.md).
