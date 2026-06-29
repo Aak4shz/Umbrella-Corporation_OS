@@ -1,0 +1,18 @@
+pkgname=ckbcomp
+pkgver=1.249
+pkgrel=1
+pkgdesc='Compile a XKB layout into a console keymap'
+arch=('any')
+url='https://salsa.debian.org/installer-team/console-setup'
+license=('GPL-2.0-or-later')
+depends=('perl' 'xkeyboard-config')
+source=("https://deb.debian.org/debian/pool/main/c/console-setup/console-setup_$pkgver.tar.xz")
+sha256sums=('2042e268b085ad900f2f9863715d67fadb95b8994554f10d407fc14f224b73ae')
+
+check() {
+    perl -c console-setup/Keyboard/ckbcomp
+}
+
+package() {
+    install -Dm755 console-setup/Keyboard/ckbcomp "$pkgdir/usr/bin/ckbcomp"
+}
