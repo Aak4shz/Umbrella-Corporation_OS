@@ -47,19 +47,20 @@ bar_x = (screen_width / 2) - (BAR_WIDTH / 2);
 bar_y = logo_y + logo_height + 120;
 
 # Outer crimson border box
-bar_border_img = Image.Rectangle(BAR_WIDTH + 6, BAR_HEIGHT + 6, 0.8, 0.0, 0.0, 1.0);
+bar_border_img = Image("progress-border.png").Scale(BAR_WIDTH + 6, BAR_HEIGHT + 6);
 bar_border_sprite = Sprite(bar_border_img);
 bar_border_sprite.SetX(bar_x - 3);
 bar_border_sprite.SetY(bar_y - 3);
 
 # Inner dark trough box
-bar_bg_img = Image.Rectangle(BAR_WIDTH, BAR_HEIGHT, 0.05, 0.05, 0.05, 1.0);
+bar_bg_img = Image("progress-trough.png").Scale(BAR_WIDTH, BAR_HEIGHT);
 bar_bg_sprite = Sprite(bar_bg_img);
 bar_bg_sprite.SetX(bar_x);
 bar_bg_sprite.SetY(bar_y);
 
 # Crimson laser progress fill sprite
 bar_fill_sprite = Sprite();
+bar_fill_source = Image("progress-fill.png");
 bar_fill_sprite.SetX(bar_x + 2);
 bar_fill_sprite.SetY(bar_y + 2);
 
@@ -72,7 +73,7 @@ fun update_progress(duration, progress) {
     if (fill_w < 2) fill_w = 2;
     if (fill_w > (BAR_WIDTH - 4)) fill_w = BAR_WIDTH - 4;
     
-    fill_img = Image.Rectangle(fill_w, BAR_HEIGHT - 4, 1.0, 0.0, 0.0, 1.0);
+    fill_img = bar_fill_source.Scale(fill_w, BAR_HEIGHT - 4);
     bar_fill_sprite.SetImage(fill_img);
 
     # Update percentage text in CF Glitch City font
