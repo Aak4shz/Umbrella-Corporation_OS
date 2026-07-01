@@ -1,5 +1,5 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import SddmComponents
 
@@ -12,34 +12,42 @@ Rectangle {
     height: 1080
     color: "#0a0a0a"
 
+    property bool loginFailed: false
+
+    function authenticate() {
+        if (sessionSelector.currentIndex < 0)
+            return
+        loginFailed = false
+        sddm.login(name.text, password.text, sessionSelector.currentIndex)
+    }
+
     LayoutMirroring.enabled: Qt.locale().textDirection === Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
 
+    Connections {
+        target: sddm
+        function onLoginFailed() {
+            container.loginFailed = true
+            password.text = ""
+            password.forceActiveFocus()
+        }
+    }
+
     FontLoader {
         id: glitchFont
-        source: "CfGlitchCityRegular_L1vZ.ttf"
-    }
-
-    FontLoader {
-        id: transformersFont
-        source: "Transformers_Movie.ttf"
-    }
-
-    FontLoader {
-        id: uniNeueBold
-        source: "UniNeue-Trial-Bold.ttf"
+        source: "../../../fonts/TTF/CfGlitchCityRegular_L1vZ.ttf"
     }
 
     FontLoader {
         id: hackedFont
-        source: "Hacked-KerX.ttf"
+        source: "../../../fonts/TTF/Hacked-KerX.ttf"
     }
 
     // Fullscreen Background Wallpaper
     Image {
         id: bg
         anchors.fill: parent
-        source: config.background || "images/Welcome_Wallpaper.png"
+        source: config.background || "../../../wallpapers/UmbrellaOS/Welcome_Wallpaper.png"
         fillMode: Image.PreserveAspectCrop
         clip: true
 
@@ -66,9 +74,10 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         anchors.verticalCenterOffset: -35
         width: 440
-        height: 620
+        height: loginContents.implicitHeight
 
         ColumnLayout {
+            id: loginContents
             anchors.fill: parent
             spacing: 12
 
@@ -120,16 +129,17 @@ Rectangle {
             Item {
                 id: loginCard
                 Layout.fillWidth: true
-                Layout.preferredHeight: 380
+                Layout.preferredHeight: loginForm.implicitHeight
 
                 ColumnLayout {
+                    id: loginForm
                     anchors.fill: parent
                     spacing: 12
 
                     // Authentic Umbrella Corporation Emblem
                     Image {
                         Layout.alignment: Qt.AlignHCenter
-                        source: "images/umbrella-logo.png"
+                        source: config.logo || "../../../icons/umbrella/umbrella-installer.png"
                         sourceSize.width: 90
                         sourceSize.height: 90
                         fillMode: Image.PreserveAspectFit
@@ -203,6 +213,7 @@ Rectangle {
 
                         PasswordBox {
                             id: password
+                            objectName: "password"
                             Layout.fillWidth: true
                             height: 42
                             font.pixelSize: 14
@@ -212,26 +223,77 @@ Rectangle {
                             borderColor: "#383838"
                             focusColor: "#ff2222"
                             KeyNavigation.backtab: name
-                            KeyNavigation.tab: loginButton
-                            Keys.onReturnPressed: sddm.login(name.text, password.text, 0)
+                            KeyNavigation.tab: sessionSelector.enabled ? sessionSelector : loginButton
+                            Keys.onReturnPressed: container.authenticate()
+                            Keys.onEnterPressed: container.authenticate()
                         }
                     }
 
-                    Item { Layout.preferredHeight: 2 }
+                    RowLayout {
+                        Layout.fillWidth: true
+
+                        Text {
+                            text: qsTr("Session")
+                            font.family: hackedFont.name || "HACKED"
+                            font.pixelSize: 14
+                            font.bold: true
+                            color: "#ff2222"
+                        }
+
+                        Controls.ComboBox {
+                            id: sessionSelector
+                            objectName: "sessionSelector"
+                            Layout.fillWidth: true
+                            Accessible.name: qsTr("Desktop session")
+                            model: sessionModel
+                            textRole: "name"
+                            currentIndex: sessionModel.lastIndex >= 0 && sessionModel.lastIndex < count
+                                          ? sessionModel.lastIndex : count > 0 ? 0 : -1
+                            enabled: count > 0
+                            palette.base: "#181818"
+                            palette.window: "#181818"
+                            palette.windowText: "#f0f0f0"
+                            palette.button: "#181818"
+                            palette.buttonText: "#f0f0f0"
+                            palette.text: "#f0f0f0"
+                            palette.highlight: "#cc0000"
+                            KeyNavigation.backtab: password
+                            KeyNavigation.tab: loginButton
+                        }
+                    }
 
                     // Authenticate Button
-                    Button {
+                    Controls.Button {
                         id: loginButton
+                        objectName: "loginButton"
                         Layout.fillWidth: true
-                        height: 44
-                        text: "AUTHENTICATE"
+                        Layout.preferredHeight: 44
+                        text: qsTr("AUTHENTICATE")
                         font.family: hackedFont.name || "HACKED"
                         font.bold: true
                         font.pixelSize: 14
-                        color: "#cc0000"
-                        textColor: "#ffffff"
-                        radius: 8
-                        onClicked: sddm.login(name.text, password.text, 0)
+                        palette.buttonText: "#ffffff"
+                        background: Rectangle {
+                            color: loginButton.enabled ? "#cc0000" : "#552222"
+                            border.color: loginButton.activeFocus ? "#ffffff" : "transparent"
+                            border.width: 1
+                            radius: 8
+                        }
+                        enabled: sessionSelector.enabled
+                        KeyNavigation.backtab: sessionSelector
+                        Keys.onReturnPressed: container.authenticate()
+                        Keys.onEnterPressed: container.authenticate()
+                        onClicked: container.authenticate()
+                    }
+
+                    Text {
+                        objectName: "loginStatus"
+                        Layout.fillWidth: true
+                        visible: text !== ""
+                        wrapMode: Text.WordWrap
+                        color: "#ff7777"
+                        text: !sessionSelector.enabled ? qsTr("No desktop sessions are available.")
+                              : container.loginFailed ? qsTr("Sign-in failed. Check your username and password.") : ""
                     }
                 }
             }
