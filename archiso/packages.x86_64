@@ -1,6 +1,7 @@
 # Umbrella OS - Official Package Manifest (packages.x86_64)
 # Flat declarative list of packages for archiso live environment
 
+alsa-utils
 ark
 base
 base-devel
@@ -23,6 +24,7 @@ dosfstools
 edk2-shell
 efibootmgr
 element-desktop
+espeakup
 eza
 fastfetch
 fd
@@ -58,6 +60,7 @@ lazygit
 linux
 linux-firmware
 linux-headers
+livecd-sounds
 lsof
 lz4
 lzop
