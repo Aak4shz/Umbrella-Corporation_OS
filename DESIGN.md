@@ -225,7 +225,7 @@ The typography architecture uses a dual-font structure: **Roboto** for graphical
 flowchart TD
     subgraph UI System Typography
         R1[Roboto Sans-Serif] --> UI_APP[Desktop Menus & Buttons]
-        R1 --> UI_SDDM[SDDM Greeter & Lockscreen]
+        R1 --> UI_SDDM[SDDM Greeter]
         R1 --> UI_PANEL[Panel Taskbar & Widgets]
     end
 
@@ -391,7 +391,7 @@ sequenceDiagram
 ### 7.3 SDDM Display Manager Greeter (`umbrella-sddm`)
 
 * **Engine:** SDDM QML Plugin (`Main.qml` + `theme.conf`).
-* **Background:** High-definition atmospheric research laboratory graphic (`images/background.jpg`).
+* **Background:** Shared `/usr/share/wallpapers/UmbrellaOS/Welcome_Wallpaper.png` wallpaper.
 * **Central Authentication Card:**
   * Geometry: 380px width, centered on screen.
   * Fill: `#0A0A0A` at 85 percent alpha with a 1px `#CC0000` border.
@@ -438,7 +438,9 @@ Text {
 * **Stage 3:** `"ESTABLISHING SECURE ENVIRONMENT..."`
 * **Stage 4:** `"RED QUEEN ACTIVE. ACCESS GRANTED."`
 
-### 7.6 Unified Lock Screen (`LockScreenUi.qml`)
+### 7.6 Lock screen concept
+
+Umbrella OS ships the stock Plasma desktop lock screen. The Red Queen lock screen concept runs in [the standalone simulator](scripts/preview-lockscreen.qml).
 
 * **Aesthetic:** Minimalist security terminal.
 * **Time Display:** Large digital clock in JetBrains Mono 48pt `#FFFFFF`.
@@ -544,9 +546,9 @@ The default VS Code configuration located in `/etc/skel/.config/Code/User/settin
 * **Cursor Dynamics:** `smooth` blinking animation with a solid `block` cursor for exact terminal-style insertion feedback.
 * **Bracket Pair Colorization:** Rainbow bracket matching with active depth guide lines to simplify complex AST navigation in nested Java and Python code.
 
-### 9.2 AI Coding Terminals (Aider CLI and OpenCode)
+### 9.2 OpenCode Terminal
 
-* **Configuration:** `.config/aider/.aider.conf.yml` and `.config/opencode/config.json` pre-configured for local Ollama endpoints (`http://127.0.0.1:11434/v1`).
+* **Configuration:** `.config/opencode/opencode.json` configured for local Ollama (`http://127.0.0.1:11434/v1`).
 * **OpenCode Agent:** Autonomous coding CLI integrated natively into developer PATH and terminal shortcuts.
 * **Syntax Output:** Dark-mode optimized diff output where deletions are rendered in soft crimson (`#800000` backing, `#FF8080` text) and additions are rendered in soft forest emerald (`#005020` backing, `#80FF80` text).
 * **Streaming Text Tokens:** Real-time token streaming rendered in crisp `#E6E6E6` with markdown tables formatted using clean ASCII dividers.
@@ -634,7 +636,7 @@ The following table provides an exhaustive index connecting every design system 
 | **Plasma Theme Palette** | `archiso/airootfs/usr/share/plasma/desktoptheme/RedQueen/colors` | `/usr/share/plasma/desktoptheme/RedQueen/colors` |
 | **Look-and-Feel Package** | `archiso/airootfs/usr/share/plasma/look-and-feel/org.umbrella.redqueen.desktop/` | `/usr/share/plasma/look-and-feel/org.umbrella.redqueen.desktop/` |
 | **Desktop Splash Screen** | `.../look-and-feel/org.umbrella.redqueen.desktop/contents/splash/Splash.qml` | Same |
-| **Desktop Lock Screen** | `.../look-and-feel/org.umbrella.redqueen.desktop/contents/lockscreen/LockScreenUi.qml` | Same |
+| **Desktop Lock Screen** | Stock Plasma desktop shell | `/usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreenUi.qml` |
 | **Konsole Color Scheme** | `archiso/airootfs/etc/skel/.local/share/konsole/RedQueen.colorscheme` | `/etc/skel/.local/share/konsole/RedQueen.colorscheme` |
 | **Konsole User Profile** | `archiso/airootfs/etc/skel/.local/share/konsole/RedQueen.profile` | `/etc/skel/.local/share/konsole/RedQueen.profile` |
 | **Konsole Default Config** | `archiso/airootfs/etc/skel/.config/konsolerc` | `/etc/skel/.config/konsolerc` |
@@ -643,8 +645,7 @@ The following table provides an exhaustive index connecting every design system 
 | **Zsh Shell Profile** | `archiso/airootfs/etc/skel/.zshrc` | `/etc/skel/.zshrc` |
 | **Powerlevel10k Prompt** | `archiso/airootfs/etc/skel/.p10k.zsh` | `/etc/skel/.p10k.zsh` |
 | **VS Code Preferences** | `archiso/airootfs/etc/skel/.config/Code/User/settings.json` | `/etc/skel/.config/Code/User/settings.json` |
-| **Aider AI Preferences** | `archiso/airootfs/etc/skel/.config/aider/.aider.conf.yml` | `/etc/skel/.config/aider/.aider.conf.yml` |
-| **OpenCode Preferences** | `archiso/airootfs/etc/skel/.config/opencode/config.json` | `/etc/skel/.config/opencode/config.json` |
+| **OpenCode Preferences** | `archiso/airootfs/etc/skel/.config/opencode/opencode.json` | `/etc/skel/.config/opencode/opencode.json` |
 | **SDDM Greeter Theme** | `archiso/airootfs/usr/share/sddm/themes/umbrella-sddm/theme.conf` | `/usr/share/sddm/themes/umbrella-sddm/theme.conf` |
 | **SDDM QML Viewport** | `archiso/airootfs/usr/share/sddm/themes/umbrella-sddm/Main.qml` | `/usr/share/sddm/themes/umbrella-sddm/Main.qml` |
 | **Plymouth Boot Splash** | `archiso/airootfs/usr/share/plymouth/themes/umbrella-plymouth/` | `/usr/share/plymouth/themes/umbrella-plymouth/` |
