@@ -17,14 +17,13 @@
 This document serves as the persistent memory engine for the Umbrella OS project. When returning to this repository, there is no need to re-scan the entire codebase from scratch. This section provides an instant high-level summary of what this system is, how it is constructed, and its current operating state.
 
 ### 1.1 What Is Umbrella OS?
-Umbrella OS is an autonomous, bootable, Arch-based 64-bit Linux distribution compiled using the `archiso` build framework. It is engineered as a zero-configuration workstation for software developers (Java 21 LTS, Python 3.12, Docker) and local artificial intelligence researchers (Ollama, Aider, OpenCode). The visual interface is modeled after the Red Queen AI and Umbrella Corporation aesthetic from *Resident Evil*, featuring a high-contrast dark palette (`#0A0A0A` canvas, `#CC0000` accents).
+Umbrella OS is an autonomous, bootable, Arch-based 64-bit Linux distribution compiled using the `archiso` build framework. It is engineered as a zero-configuration workstation for software developers (Java 21 LTS, Python, Docker) and local artificial intelligence researchers (Ollama and OpenCode). The visual interface is modeled after the Red Queen AI and Umbrella Corporation aesthetic from *Resident Evil*, featuring a high-contrast dark palette (`#0A0A0A` canvas, `#CC0000` accents).
 
 ### 1.2 Instant Operational Context
-* **Current Lifecycle State:** Phase 9 Active / Hardened. Core ISO compiled (`out/umbrella-os-1.0.0-x86_64.iso` - 4.0 GB). Red Queen Full-Stack Theming and live interactive simulation tooling fully established.
-* **Default Live User:** `umbrella` (Password: `umbrella`, full passwordless sudo).
-* **Default Root User:** `root` (Password: `umbrella`).
+* **Current Lifecycle State:** Build a fresh ISO and complete the [release verification checklist](docs/RELEASE_VERIFICATION.md) after the audit fixes.
+* **Default Live User:** `umbrella` signs in locally. Password login for the live account and root is disabled.
 * **Desktop Environment:** KDE Plasma 6 on Wayland/X11 with the `RedQueen` color scheme, KWin blur compositing, and floating dark taskbar.
-* **Shell Environment:** Zsh with Oh-My-Zsh, Powerlevel10k prompt, and custom Fastfetch hardware telemetry HUD.
+* **Shell Environment:** Zsh with bundled shell plugins and a Fastfetch banner.
 * **Theming Subsystem:** 10-layer visual engineering matrix covering GRUB, Plymouth (36-frame radar), SDDM, Look-and-Feel, Plasma style, Konsole, and GTK 3/4.
 
 ```mermaid
@@ -81,22 +80,12 @@ This section contains every command needed to build, clean, test, verify, and ma
 # Test compiled ISO in BIOS Legacy mode
 ./scripts/run-qemu.sh bios
 
-# Direct manual QEMU launch with VirtIO graphics acceleration
-qemu-system-x86_64 \
-    -enable-kvm \
-    -m 4096 \
-    -smp 4 \
-    -cdrom ./out/umbrella-os-1.0.0-x86_64.iso \
-    -vga virtio \
-    -display default,show-cursor
 ```
 
 ### 2.3 ISO Compilation Commands
 
 ```bash
-# Clean stale cache and rebuild release ISO
-sudo rm -rf /tmp/archiso-tmp ./work
-sudo mkarchiso -v -w /tmp/archiso-tmp -o ./out ./archiso
+./scripts/build-iso.sh
 ```
 
 ### 2.4 Physical USB Flashing and Release Verification
@@ -163,7 +152,7 @@ mindmap
 | **Phase 2** | Archiso Base Framework & Package Manifests | `archiso/profiledef.sh`, `archiso/pacman.conf`, `packages.x86_64` | Completed | 100% |
 | **Phase 3** | Visual Identity & Branding Assets | Wallpapers in `assets/`, GRUB themes, Plymouth animations | Completed | 100% |
 | **Phase 4** | Red Queen Desktop & `/etc/skel` Provisioning | Plasma color schemes, Konsole profile, `.zshrc`, `.p10k.zsh` | Completed | 100% |
-| **Phase 5** | Developer Stack & Local AI Integration | Java 21, Python 3 ML stack, Docker, Ollama, Aider CLI | Completed | 100% |
+| **Phase 5** | Developer Stack & Local AI Integration | Java 21, Python 3 ML stack, Docker, Ollama, OpenCode | Completed | 100% |
 | **Phase 6** | Bootloader, Plymouth & Systemd Integration | `umbrella-live-init.service`, SDDM greeter, `autologin.conf` | Completed | 100% |
 | **Phase 7** | ISO Compilation, VM Testing & Verification | `out/umbrella-os-1.0.0-x86_64.iso` built (4.0 GB), QEMU verified | Completed | 100% |
 | **Phase 8** | Documentation Suite & Master Memory Ledger | `DESIGN.md`, `MEMORY.md`, `USER_GUIDE.md`, `VIVA_PREPARATION.md` | Completed | 100% |
@@ -234,18 +223,18 @@ graph LR
 | Property | Default Configuration | Notes / Override Location |
 | :--- | :--- | :--- |
 | **Live User Name** | `umbrella` | Provisioned dynamically via `umbrella-live-init.sh` |
-| **Live User Password** | `umbrella` | Configured in `/etc/shadow` and live initialization |
-| **Root User Password** | `umbrella` | Configured in `/etc/shadow` |
-| **Sudo Permissions** | `ALL=(ALL:ALL) NOPASSWD: ALL` | Defined in `/etc/sudoers.d/umbrella` (`0:0:440`) |
+| **Live User Password** | Locked | Set by live account creation |
+| **Root User Password** | Locked in the live image | Set by Calamares for the installed system |
+| **Sudo Permissions** | Installer command only in the live system | Defined in `/etc/sudoers.d/umbrella` (`0:0:440`) |
 | **Auto-login Session** | `plasma` (KDE Plasma 6) | Defined in `/etc/sddm.conf.d/autologin.conf` |
-| **SDDM Theme** | `umbrella-sddm` | Defined in `/etc/sddm.conf.d/autologin.conf` |
+| **SDDM Theme** | `umbrella-sddm` | Defined in `/etc/sddm.conf.d/theme.conf` |
 | **Display Server** | Wayland (with X11 fallback) | Managed by SDDM and KWin |
 | **Audio Server** | PipeWire + WirePlumber | Systemd user service auto-started |
 | **Default Shell** | Zsh (`/usr/bin/zsh`) | Configured in `/etc/passwd` |
 | **Default Editor** | Visual Studio Code / Neovim | Environment variable `EDITOR=nvim` |
 | **AI Inference Service** | `ollama.service` (`127.0.0.1:11434`) | Enabled via `systemctl enable ollama` |
 | **Java Environment** | OpenJDK 21 LTS (`JAVA_HOME=/usr/lib/jvm/java-21-openjdk`) | Exported in `/etc/skel/.zshrc` |
-| **Python Environment** | Python 3.12 + pip + virtualenv | System packages in `packages.x86_64` |
+| **Python Environment** | Arch Python + pip + virtualenv | System packages in `packages.x86_64` |
 
 ---
 
