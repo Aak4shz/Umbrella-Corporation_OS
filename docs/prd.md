@@ -82,10 +82,10 @@ Umbrella OS targets three distinct user personas, each with unique needs:
 
 | ID | Feature | Specification |
 | --- | --- | --- |
-| **FR-SH-01** | **Oh My Zsh Framework** | Pre-installed for the default user shell, utilizing plugins for `git`, `docker`, `python`, `mvn`, `gradle`, `zsh-syntax-highlighting`, and `zsh-autosuggestions`. |
+| **FR-SH-01** | **Zsh Plugins** | Enable completion and the packaged syntax highlighting and autosuggestion plugins for new users. |
 | **FR-SH-02** | **Powerlevel10k Prompt** | Pre-configured configuration (`.p10k.zsh`) featuring matching crimson colors and clean status indicators. |
 | **FR-SH-03** | **Interactive ASCII Banner** | Displays an ASCII representation of the Umbrella Corporation logo along with user access level authorization status and date stamp upon terminal execution. |
-| **FR-SH-04** | **Developer Aliases** | Pre-configured aliases for common dev workflows: `cls`, `ll`, `la`, `gs`, `ga`, `gc`, `gp`, `ai` (runs local Ollama models), and `aider`. |
+| **FR-SH-04** | **Developer Aliases** | Pre-configured aliases for common dev workflows: `cls`, `ll`, `la`, `gs`, `ga`, `gc`, `gp`, `ai` (runs local Ollama models), and local developer tooling. |
 
 ### 3.4 Developer Stack (Out-of-the-Box Tooling)
 
@@ -95,7 +95,7 @@ Umbrella OS targets three distinct user personas, each with unique needs:
 | **FR-DEV-02** | **Python Environment** | Python 3 interpreter, `pip`, `virtualenv`, and `pipx`. |
 | **FR-DEV-03** | **Global Libraries** | Standard libraries pre-installed: `numpy`, `pandas`, `matplotlib`, `scikit-learn`, `torch`, `torchvision`, `transformers`, `requests`, `fastapi`, `rich`. |
 | **FR-DEV-04** | **IDE & Editor** | VS Code (open-source binary `code`) pre-configured with Python, Java, Jupyter, GitLens, and material icon theme extensions. |
-| **FR-DEV-05** | **Docker Containerization** | Docker Engine and Docker Compose installed; systemd service enabled by default; standard user added to the `docker` group. |
+| **FR-DEV-05** | **Docker Containerization** | Docker Engine and Docker Compose installed; systemd service enabled on the installed system. Docker administration uses explicit elevation. |
 | **FR-DEV-06** | **CLI Tooling** | Utilities included: `git`, `github-cli`, `lazygit`, `tmux`, `fzf`, `ripgrep`, `fd`, `bat`, `eza`, `btop`, `fastfetch`. |
 
 ### 3.5 Local & Connected AI Stack
@@ -103,7 +103,7 @@ Umbrella OS targets three distinct user personas, each with unique needs:
 | ID | Feature | Specification |
 | --- | --- | --- |
 | **FR-AI-01** | **Ollama Service** | Ollama local model runner installed, and `ollama.service` enabled under systemd to host a local server at `127.0.0.1:11434`. |
-| **FR-AI-02** | **Aider Integration** | Command-line pair-programming helper pre-configured via `~/.config/aider/.aider.conf.yml` to automatically interface with local Ollama endpoints (e.g. `llama3.2`). |
+| **FR-AI-02** | **Local Model** | Download a local model once, then run it through Ollama. |
 | **FR-AI-03** | **OpenCode CLI** | OpenCode autonomous coding agent pre-configured with local Ollama endpoints. |
 
 ### 3.6 Automated User Distribution (`/etc/skel` Mechanism)
@@ -142,7 +142,7 @@ Umbrella-Corporation_OS/
 |   |   |       |   \-- Code/User/settings.json
 |   |   |       \-- .local/share/konsole/
 |   |   \-- usr/local/bin/
-|   |       \-- umbrella-post-install.sh   # Post-boot setup script (yay, AUR packages)
+|   |       \-- umbrella-post-install.sh   # Start installed Ollama service
 |   \-- grub/
 |       \-- grub.cfg                       # Live environment boot loader config
 ```
@@ -170,6 +170,6 @@ The project is considered fully complete and successful if it satisfies the foll
 1. **Successful ISO Compilation:** Running the `mkarchiso` command succeeds without package conflicts or signature verification failures.
 2. **Boot Success:** The output ISO boots successfully in both UEFI (via OVMF) and Legacy BIOS configurations.
 3. **Theming Verification:** On boot, the user is greeted by the custom Plymouth animation, custom SDDM login interface, and landing wallpaper without manual settings configuration.
-4. **Shell Execution:** Opening a terminal launches Zsh with the Oh My Zsh theme, shows the Umbrella welcome ASCII art banner, and correctly executes customized developer aliases.
+4. **Shell Execution:** Opening a terminal launches Zsh with the Red Queen prompt, shows the Umbrella welcome ASCII art banner, and correctly executes customized developer aliases.
 5. **Toolchain Verification:** `java`, `python3`, `docker`, and `git` commands are globally available and execute without errors in the terminal environment.
 6. **Local AI Verification:** Running `ollama` shows the local model runner daemon is active.
