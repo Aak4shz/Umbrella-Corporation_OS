@@ -36,7 +36,7 @@ mindmap
     Layer 3: Global Look-and-Feel
       org.umbrella.redqueen.desktop
       Custom Startup Splash QML
-      Security Lock Screen UI
+      Stock Plasma lock screen
     Layer 4: Plasma Style
       Desktop Theme SVGs
       Translucent Panel Engine
@@ -107,8 +107,8 @@ flowchart TD
 | :---: | :--- | :--- | :--- |
 | **0** | **GRUB Bootloader** | `assets/grub/`, `archiso/grub/` | 1080p high-contrast background with Red Queen crimson selection cursor. |
 | **1** | **Plymouth Splash** | `usr/share/plymouth/themes/umbrella-plymouth/` | 36-frame 60 FPS hexagonal radar rotation animation masking kernel boot output. |
-| **2** | **SDDM Greeter** | `usr/share/sddm/themes/umbrella-sddm/`<br>`etc/sddm.conf.d/autologin.conf` | Dark laboratory backdrop, 128px Umbrella emblem, crimson glow focus inputs. |
-| **3** | **Global Look-and-Feel** | `usr/share/plasma/look-and-feel/org.umbrella.redqueen.desktop/` | Plasma 6 master package binding defaults, `Splash.qml`, and `LockScreenUi.qml`. |
+| **2** | **SDDM Greeter** | `usr/share/sddm/themes/umbrella-sddm/`<br>`etc/sddm.conf.d/theme.conf` | Dark laboratory backdrop, Umbrella emblem, desktop session selector, and sign-in feedback. |
+| **3** | **Global Look-and-Feel** | `usr/share/plasma/look-and-feel/org.umbrella.redqueen.desktop/` | Plasma 6 defaults and the post-login `Splash.qml`. The Plasma desktop shell supplies the stock lock screen. |
 | **4** | **Plasma Style Theme** | `usr/share/plasma/desktoptheme/RedQueen/` | Translucent taskbar/panel, glowing badges, widget popups, and launcher styling. |
 | **5** | **KDE Color Palette** | `usr/share/color-schemes/RedQueen.colors`<br>`etc/skel/.config/color-schemes/RedQueen.colors` | `#0A0A0A` base, `#121212` surface, `#CC0000` primary accent, `#FF3333` hover glow. |
 | **6** | **KWin Window Manager** | `etc/skel/.config/kwinrc`<br>`etc/skel/.config/kdeglobals` | Gaussian blur (8px), 88% window translucency, dark red titlebars, borderless maximize. |
@@ -186,7 +186,7 @@ gantt
 - [x] Create package metadata (`metadata.json`) with ID `org.umbrella.redqueen.desktop`.
 - [x] Configure `contents/defaults` to declare `ColorScheme=RedQueen`, `Theme=RedQueen`, and font rules.
 - [x] Implement cinematic QML Splash Screen (`Splash.qml`) with staged Red Queen protocol status updates.
-- [x] Implement Umbrella Security Terminal lock screen interface (`LockScreenUi.qml`).
+- [x] Retain the stock Plasma lock screen and provide the Red Queen concept in [the standalone preview](../scripts/preview-lockscreen.qml).
 - [ ] **Hardening Item:** Verify Look-and-Feel package installation into `/usr/share/plasma/look-and-feel/`.
 
 #### Step 2: Plasma Desktop Style & Widget Theme (`RedQueen`)
@@ -251,16 +251,12 @@ ls -la archiso/airootfs/usr/share/color-schemes/
 
 ### 6.2 ISO Compilation Protocol
 ```bash
-# Clean previous build artifacts
-sudo rm -rf /tmp/archiso-tmp ./work
-
-# Compile clean bootable ISO with custom Red Queen theme
-sudo mkarchiso -v -w /tmp/archiso-tmp -o ./out ./archiso
+./scripts/build-iso.sh
 ```
 
 ### 6.3 Virtual Machine Boot & Visual QA
 ```bash
-# Test full UEFI boot sequence with VirtIO graphics acceleration
+# Test the UEFI boot sequence
 ./scripts/run-qemu.sh uefi
 ```
 
