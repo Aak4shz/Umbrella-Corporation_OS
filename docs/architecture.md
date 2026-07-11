@@ -92,7 +92,7 @@ airootfs/etc/skel/
 |-- .config/
 |   |-- fastfetch/config.jsonc       # Custom system info display
 |   |-- Code/User/settings.json      # VS Code preferences & extension settings
-|   \-- aider/.aider.conf.yml        # Local AI model endpoint definitions
+|   \-- opencode/opencode.json      # Local Ollama provider configuration
 \-- .local/share/konsole/
     \-- RedQueen.profile             # Terminal profile & color scheme
 ```
@@ -153,9 +153,9 @@ The system architecture is divided into six logical layers:
 | **Base OS** | Operating System | Arch Linux (x86_64) | Core Linux kernel distribution base |
 | **Build Engine** | ISO Compilation | `archiso`, `mkarchiso`, `squashfs-tools` | Automated build, filesystem compression, ISO packaging |
 | **Boot & Display** | Bootloader & Desktop | GRUB 2, Plymouth, SDDM, KDE Plasma 6 | Boot sequence, graphical login, desktop manager |
-| **Shell Environment**| User Interface Shell | Zsh, Oh My Zsh, Powerlevel10k, Konsole | Interactive CLI, custom prompt, developer aliases |
-| **Developer Stack** | Language Runtimes | OpenJDK 21, Python 3.12+, Docker, Git | Core software development runtimes and containers |
-| **AI Stack** | Artificial Intelligence | Ollama Daemon, Aider CLI, OpenCode | Local model inference, terminal pair programming |
+| **Shell Environment**| User Interface Shell | Zsh, Fastfetch, Konsole | Interactive CLI, custom prompt, developer aliases |
+| **Developer Stack** | Language Runtimes | OpenJDK 21, Python, Docker, Git | Core software development runtimes and containers |
+| **AI Stack** | Artificial Intelligence | Ollama, OpenCode | Local model inference, terminal pair programming |
 
 ---
 
