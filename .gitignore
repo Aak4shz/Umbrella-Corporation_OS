@@ -39,6 +39,9 @@ work/
 tmp/
 *.log
 
+# Graphify generated cache/output
+/graphify-out/
+
 # System Files
 .DS_Store
 Thumbs.db
