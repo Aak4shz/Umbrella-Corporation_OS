@@ -9,47 +9,43 @@
 ## 2. Key System Features
 
 * **Desktop Environment**: Custom KDE Plasma 6 setup with translucent dark-red panel, Red Queen Konsole profile, and JetBrains Mono Nerd Font.
-* **Local AI Inference Engine**: Pre-installed `ollama` background service (`ollama.service`) configured for offline LLM execution.
-* **AI Coding Workflows**: Pre-configured `aider` CLI (`.aider.conf.yml`) linked to local Ollama API endpoints (`http://127.0.0.1:11434/v1`).
+* **Local AI Inference Engine**: The installed system enables Ollama. Download a model once to use it offline.
+* **AI Coding Workflows**: OpenCode is configured to use local Ollama at `http://127.0.0.1:11434/v1`.
 * **Developer Runtimes**: Out-of-the-box support for Java 21 LTS (`JAVA_HOME`), Python 3 ML stack (`numpy`, `pandas`, `pytorch`, `fastapi`, `uvicorn`), Node.js, Docker, and Git tooling.
-* **Privacy & Encrypted Messaging**: Pre-bundled open-source E2EE applications including Signal Desktop, Element (Matrix), Session Messenger (ID-based onion routed), SimpleX Chat (zero user IDs), and Briar (offline mesh network messaging).
-* **Branded Terminal & System Info**: Custom `.zshrc` shell profile with Powerlevel10k, Oh-My-Zsh plugins, and custom `fastfetch` system banner.
+* **Encrypted Messaging**: Signal Desktop and Element (Matrix).
+* **Branded Terminal & System Info**: A Zsh prompt with bundled completion, autosuggestions, syntax highlighting, and a Fastfetch banner.
 
 ---
 
 ## 3. Installation & Live Session Guide
 
-### Live Boot Session & Default Credentials
-1. **Default Live Credentials:**
-   * **Username:** `umbrella`
-   * **Password:** `umbrella`
-   * **Root Password:** `root`
-   * **Sudo Access:** Full passwordless administrative privileges (`sudo <command>`)
-   * **Auto-Login:** SDDM automatically logs into the `umbrella` KDE Plasma desktop session without requiring credentials.
+### Live Boot and Installation
+
+1. The ISO starts a local `umbrella` session automatically. Password login is disabled for the live user and root, and live sudo grants access to the graphical installer.
 
 2. Flash `umbrella-os-1.0.0-x86_64.iso` to a USB drive using `dd` or Ventoy:
    ```bash
    sudo dd if=umbrella-os-1.0.0-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync
    ```
 3. Boot from USB in UEFI or BIOS mode.
-4. System will boot into the Red Queen Plymouth splash screen and auto-login directly to the KDE Plasma live desktop environment.
+4. Open **Install Umbrella OS** from the live desktop. Choose your installed username and password. The installed desktop uses that account and the standard Plasma lock screen.
 
 ### Post-Installation & AI Model Provisioning
 1. Launch terminal (Konsole or shortcut `Ctrl+Alt+T`).
-2. Run the post-install setup helper script:
+2. The installer enables Ollama. To enable or start it manually on the installed system, run:
    ```bash
    umbrella-post-install.sh
    ```
-3. Pull your preferred local LLM model using Ollama:
+3. Pull the model configured as OpenCode's default:
    ```bash
    ollama pull llama3.2
    ```
-4. Start an AI pair-programming session with Aider or OpenCode:
+4. Start OpenCode:
    ```bash
-   aider
-   # or launch OpenCode autonomous coding agent
    opencode
    ```
+
+Aider is an optional user-installed tool. Follow its installation guide if you want to use it. [Aider installation](https://aider.chat/docs/install.html)
 
 ---
 
@@ -58,7 +54,6 @@
 | Command | Action |
 | :--- | :--- |
 | `ai` | Launch interactive local Ollama shell (`ollama run llama3.2`) |
-| `aider` | Start Aider pair programmer pre-pointed to local Ollama |
 | `opencode` | Start OpenCode AI autonomous coding agent CLI |
 | `jrun <file.jar>` | Run Java executable JAR file |
 | `mci` / `mcp` | Maven clean install / package shortcuts |
