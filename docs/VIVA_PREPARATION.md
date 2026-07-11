@@ -10,7 +10,7 @@
 ## 2. Archiso Build Engine & Declarative Configuration
 
 ### Q2: How does the `/etc/skel` provisioning mechanism guarantee zero-setup user environments?
-**Answer:** During system boot or new user creation (`useradd -m`), system files located under `/etc/skel/` are copied to the user's `$HOME` directory. Umbrella OS packages custom shell configuration (`.zshrc`), prompt configs (`.p10k.zsh`), terminal colors (`Konsole`), VS Code settings (`.config/Code/User/settings.json`), and AI CLI configs (`.config/aider/.aider.conf.yml`) directly into `/etc/skel/`, ensuring every account starts with identical, fully configured tools.
+**Answer:** During system boot or new user creation (`useradd -m`), system files located under `/etc/skel/` are copied to the user's `$HOME` directory. Umbrella OS packages custom shell configuration (`.zshrc`), prompt configs (`.p10k.zsh`), terminal colors (`Konsole`), VS Code settings (`.config/Code/User/settings.json`), and AI CLI configs (`.config/opencode/opencode.json`) directly into `/etc/skel/`, ensuring every account starts with identical, fully configured tools.
 
 ### Q3: What is the role of `profiledef.sh` in the Archiso framework?
 **Answer:** `profiledef.sh` is the master configuration file for Archiso. It specifies ISO image properties (label, version, publisher), target bootmodes (UEFI & BIOS), compression parameters (`squashfs` with `xz`), pacman configuration path, and exact file permission bits (`file_permissions` matrix) for executable scripts and sensitive system files (`/etc/shadow`, `/usr/local/bin/*`).
