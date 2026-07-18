@@ -58,26 +58,544 @@ Window {
         "Русский (ru_RU)"
     ]
 
-    // Form data: Section 2 (Location)
+        // Form data: Section 2 (Location & Country Intelligence)
     property string selectedRegion: "Asia"
     property string selectedZone: "Kolkata"
     property string selectedLocale: "en_IN.UTF-8"
+    property string selectedCountry: "India"
+    property string selectedFlag: "🇮🇳"
+    property string selectedCapital: "New Delhi"
+    property string selectedTzName: "Asia/Kolkata (IST)"
+    property string selectedUtcOffset: "+05:30"
+    property real selectedOffsetHours: 5.5
+    property string selectedCurrency: "₹ (INR)"
+    property string selectedNumFormat: "1,23,456.78"
+    property string selectedLatLon: "22.57° N, 88.36° E"
+    property string selectedCityLocalTime: "10:55:00 AM"
+
     property var regionsList: ["Asia", "America", "Europe", "Africa", "Australia", "Pacific"]
     property var zonesMap: ({
-        "Asia": ["Kolkata", "Tokyo", "Singapore", "Dubai", "Shanghai", "Seoul", "Bangkok"],
-        "America": ["New York", "Los Angeles", "Chicago", "Toronto", "Sao Paulo", "Vancouver"],
-        "Europe": ["London", "Berlin", "Paris", "Amsterdam", "Moscow", "Rome", "Zurich"],
+        "Asia": ["Kolkata", "Tokyo", "Singapore", "Dubai", "Shanghai", "Seoul", "Bangkok", "Jakarta", "Riyadh"],
+        "America": ["New York", "Los Angeles", "Chicago", "Toronto", "Vancouver", "Sao Paulo", "Buenos Aires", "Mexico City"],
+        "Europe": ["London", "Berlin", "Paris", "Amsterdam", "Moscow", "Rome", "Zurich", "Madrid", "Stockholm"],
         "Africa": ["Cairo", "Johannesburg", "Nairobi", "Lagos", "Casablanca"],
         "Australia": ["Sydney", "Melbourne", "Perth", "Brisbane", "Adelaide"],
         "Pacific": ["Auckland", "Honolulu", "Fiji", "Guam"]
     })
 
-    // Form data: Section 3 (Keyboard)
+    // Complete Country Dossier Dataset (inspired by worldmap.page)
+    property var citiesGeoData: [
+        {country: "India", flag: "🇮🇳", city: "Kolkata", capital: "New Delhi", region: "Asia", zone: "Kolkata", tz: "Asia/Kolkata (IST)", offset: "+05:30", hours: 5.5, locale: "en_IN.UTF-8", currency: "₹ (INR)", num: "1,23,456.78", normX: 0.7105, normY: 0.4274, lat: "22.57° N", lon: "88.36° E"},
+        {country: "Japan", flag: "🇯🇵", city: "Tokyo", capital: "Tokyo", region: "Asia", zone: "Tokyo", tz: "Asia/Tokyo (JST)", offset: "+09:00", hours: 9.0, locale: "ja_JP.UTF-8", currency: "¥ (JPY)", num: "1,234,567", normX: 0.8632, normY: 0.3226, lat: "35.67° N", lon: "139.65° E"},
+        {country: "China", flag: "🇨🇳", city: "Shanghai", capital: "Beijing", region: "Asia", zone: "Shanghai", tz: "Asia/Shanghai (CST)", offset: "+08:00", hours: 8.0, locale: "zh_CN.UTF-8", currency: "¥ (CNY)", num: "1,234,567.89", normX: 0.7895, normY: 0.3790, lat: "31.23° N", lon: "121.47° E"},
+        {country: "Singapore", flag: "🇸🇬", city: "Singapore", capital: "Singapore", region: "Asia", zone: "Singapore", tz: "Asia/Singapore (SGT)", offset: "+08:00", hours: 8.0, locale: "en_SG.UTF-8", currency: "$ (SGD)", num: "1,234,567.89", normX: 0.7526, normY: 0.5565, lat: "1.35° N", lon: "103.82° E"},
+        {country: "United Arab Emirates", flag: "🇦🇪", city: "Dubai", capital: "Abu Dhabi", region: "Asia", zone: "Dubai", tz: "Asia/Dubai (GST)", offset: "+04:00", hours: 4.0, locale: "ar_AE.UTF-8", currency: "AED", num: "1,234,567.89", normX: 0.6263, normY: 0.3952, lat: "25.20° N", lon: "55.27° E"},
+        {country: "South Korea", flag: "🇰🇷", city: "Seoul", capital: "Seoul", region: "Asia", zone: "Seoul", tz: "Asia/Seoul (KST)", offset: "+09:00", hours: 9.0, locale: "ko_KR.UTF-8", currency: "₩ (KRW)", num: "1,234,567", normX: 0.8158, normY: 0.3306, lat: "37.56° N", lon: "126.97° E"},
+        {country: "Thailand", flag: "🇹🇭", city: "Bangkok", capital: "Bangkok", region: "Asia", zone: "Bangkok", tz: "Asia/Bangkok (ICT)", offset: "+07:00", hours: 7.0, locale: "th_TH.UTF-8", currency: "฿ (THB)", num: "1,234,567.89", normX: 0.7421, normY: 0.4758, lat: "13.75° N", lon: "100.50° E"},
+        {country: "Indonesia", flag: "🇮🇩", city: "Jakarta", capital: "Jakarta", region: "Asia", zone: "Jakarta", tz: "Asia/Jakarta (WIB)", offset: "+07:00", hours: 7.0, locale: "id_ID.UTF-8", currency: "Rp (IDR)", num: "1.234.567", normX: 0.7737, normY: 0.5968, lat: "6.20° S", lon: "106.84° E"},
+        {country: "Saudi Arabia", flag: "🇸🇦", city: "Riyadh", capital: "Riyadh", region: "Asia", zone: "Riyadh", tz: "Asia/Riyadh (AST)", offset: "+03:00", hours: 3.0, locale: "ar_SA.UTF-8", currency: "SAR", num: "1,234,567.89", normX: 0.6000, normY: 0.4113, lat: "24.71° N", lon: "46.67° E"},
+        {country: "United Kingdom", flag: "🇬🇧", city: "London", capital: "London", region: "Europe", zone: "London", tz: "Europe/London (GMT/BST)", offset: "+00:00", hours: 0.0, locale: "en_GB.UTF-8", currency: "£ (GBP)", num: "1,234,567.89", normX: 0.4684, normY: 0.2661, lat: "51.50° N", lon: "0.12° W"},
+        {country: "France", flag: "🇫🇷", city: "Paris", capital: "Paris", region: "Europe", zone: "Paris", tz: "Europe/Paris (CET)", offset: "+01:00", hours: 1.0, locale: "fr_FR.UTF-8", currency: "€ (EUR)", num: "1 234 567,89", normX: 0.4789, normY: 0.3065, lat: "48.85° N", lon: "2.35° E"},
+        {country: "Germany", flag: "🇩🇪", city: "Berlin", capital: "Berlin", region: "Europe", zone: "Berlin", tz: "Europe/Berlin (CET)", offset: "+01:00", hours: 1.0, locale: "de_DE.UTF-8", currency: "€ (EUR)", num: "1.234.567,89", normX: 0.5053, normY: 0.2823, lat: "52.52° N", lon: "13.40° E"},
+        {country: "Netherlands", flag: "🇳🇱", city: "Amsterdam", capital: "Amsterdam", region: "Europe", zone: "Amsterdam", tz: "Europe/Amsterdam (CET)", offset: "+01:00", hours: 1.0, locale: "nl_NL.UTF-8", currency: "€ (EUR)", num: "1.234.567,89", normX: 0.4874, normY: 0.2742, lat: "52.36° N", lon: "4.90° E"},
+        {country: "Italy", flag: "🇮🇹", city: "Rome", capital: "Rome", region: "Europe", zone: "Rome", tz: "Europe/Rome (CET)", offset: "+01:00", hours: 1.0, locale: "it_IT.UTF-8", currency: "€ (EUR)", num: "1.234.567,89", normX: 0.5000, normY: 0.3468, lat: "41.90° N", lon: "12.49° E"},
+        {country: "Spain", flag: "🇪🇸", city: "Madrid", capital: "Madrid", region: "Europe", zone: "Madrid", tz: "Europe/Madrid (CET)", offset: "+01:00", hours: 1.0, locale: "es_ES.UTF-8", currency: "€ (EUR)", num: "1.234.567,89", normX: 0.4526, normY: 0.3548, lat: "40.41° N", lon: "3.70° W"},
+        {country: "Switzerland", flag: "🇨🇭", city: "Zurich", capital: "Bern", region: "Europe", zone: "Zurich", tz: "Europe/Zurich (CET)", offset: "+01:00", hours: 1.0, locale: "de_CH.UTF-8", currency: "CHF", num: "1'234'567.89", normX: 0.4926, normY: 0.3145, lat: "47.37° N", lon: "8.54° E"},
+        {country: "Russia", flag: "🇷🇺", city: "Moscow", capital: "Moscow", region: "Europe", zone: "Moscow", tz: "Europe/Moscow (MSK)", offset: "+03:00", hours: 3.0, locale: "ru_RU.UTF-8", currency: "₽ (RUB)", num: "1 234 567,89", normX: 0.5684, normY: 0.2258, lat: "55.75° N", lon: "37.61° E"},
+        {country: "Sweden", flag: "🇸🇪", city: "Stockholm", capital: "Stockholm", region: "Europe", zone: "Stockholm", tz: "Europe/Stockholm (CET)", offset: "+01:00", hours: 1.0, locale: "sv_SE.UTF-8", currency: "kr (SEK)", num: "1 234 567,89", normX: 0.5211, normY: 0.2097, lat: "59.32° N", lon: "18.06° E"},
+        {country: "United States", flag: "🇺🇸", city: "New York", capital: "Washington, D.C.", region: "America", zone: "New York", tz: "America/New_York (EST)", offset: "-05:00", hours: -5.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.2684, normY: 0.3145, lat: "40.71° N", lon: "74.00° W"},
+        {country: "United States", flag: "🇺🇸", city: "Los Angeles", capital: "Washington, D.C.", region: "America", zone: "Los Angeles", tz: "America/Los_Angeles (PST)", offset: "-08:00", hours: -8.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.1737, normY: 0.3468, lat: "34.05° N", lon: "118.24° W"},
+        {country: "United States", flag: "🇺🇸", city: "Chicago", capital: "Washington, D.C.", region: "America", zone: "Chicago", tz: "America/Chicago (CST)", offset: "-06:00", hours: -6.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.2316, normY: 0.3145, lat: "41.87° N", lon: "87.62° W"},
+        {country: "Canada", flag: "🇨🇦", city: "Toronto", capital: "Ottawa", region: "America", zone: "Toronto", tz: "America/Toronto (EST)", offset: "-05:00", hours: -5.0, locale: "en_CA.UTF-8", currency: "$ (CAD)", num: "1,234,567.89", normX: 0.2579, normY: 0.2903, lat: "43.65° N", lon: "79.38° W"},
+        {country: "Canada", flag: "🇨🇦", city: "Vancouver", capital: "Ottawa", region: "America", zone: "Vancouver", tz: "America/Vancouver (PST)", offset: "-08:00", hours: -8.0, locale: "en_CA.UTF-8", currency: "$ (CAD)", num: "1,234,567.89", normX: 0.1684, normY: 0.2581, lat: "49.28° N", lon: "123.12° W"},
+        {country: "Brazil", flag: "🇧🇷", city: "Sao Paulo", capital: "Brasilia", region: "America", zone: "Sao Paulo", tz: "America/Sao_Paulo (BRT)", offset: "-03:00", hours: -3.0, locale: "pt_BR.UTF-8", currency: "R$ (BRL)", num: "1.234.567,89", normX: 0.3316, normY: 0.6613, lat: "23.55° S", lon: "46.63° W"},
+        {country: "Argentina", flag: "🇦🇷", city: "Buenos Aires", capital: "Buenos Aires", region: "America", zone: "Buenos Aires", tz: "America/Argentina/Buenos_Aires (ART)", offset: "-03:00", hours: -3.0, locale: "es_AR.UTF-8", currency: "$ (ARS)", num: "1.234.567,89", normX: 0.3105, normY: 0.7339, lat: "34.60° S", lon: "58.38° W"},
+        {country: "Mexico", flag: "🇲🇽", city: "Mexico City", capital: "Mexico City", region: "America", zone: "Mexico City", tz: "America/Mexico_City (CST)", offset: "-06:00", hours: -6.0, locale: "es_MX.UTF-8", currency: "$ (MXN)", num: "1,234,567.89", normX: 0.1947, normY: 0.4113, lat: "19.43° N", lon: "99.13° W"},
+        {country: "Egypt", flag: "🇪🇬", city: "Cairo", capital: "Cairo", region: "Africa", zone: "Cairo", tz: "Africa/Cairo (EET)", offset: "+02:00", hours: 2.0, locale: "ar_EG.UTF-8", currency: "EGP", num: "1,234,567.89", normX: 0.5421, normY: 0.3871, lat: "30.04° N", lon: "31.23° E"},
+        {country: "South Africa", flag: "🇿🇦", city: "Johannesburg", capital: "Pretoria", region: "Africa", zone: "Johannesburg", tz: "Africa/Johannesburg (SAST)", offset: "+02:00", hours: 2.0, locale: "en_ZA.UTF-8", currency: "R (ZAR)", num: "1 234 567,89", normX: 0.5421, normY: 0.7177, lat: "26.20° S", lon: "28.04° E"},
+        {country: "Kenya", flag: "🇰🇪", city: "Nairobi", capital: "Nairobi", region: "Africa", zone: "Nairobi", tz: "Africa/Nairobi (EAT)", offset: "+03:00", hours: 3.0, locale: "en_KE.UTF-8", currency: "KSh", num: "1,234,567.89", normX: 0.5632, normY: 0.5403, lat: "1.29° S", lon: "36.82° E"},
+        {country: "Nigeria", flag: "🇳🇬", city: "Lagos", capital: "Abuja", region: "Africa", zone: "Lagos", tz: "Africa/Lagos (WAT)", offset: "+01:00", hours: 1.0, locale: "en_NG.UTF-8", currency: "₦ (NGN)", num: "1,234,567.89", normX: 0.4789, normY: 0.5161, lat: "6.52° N", lon: "3.37° E"},
+        {country: "Morocco", flag: "🇲🇦", city: "Casablanca", capital: "Rabat", region: "Africa", zone: "Casablanca", tz: "Africa/Casablanca (WET)", offset: "+01:00", hours: 1.0, locale: "ar_MA.UTF-8", currency: "MAD", num: "1 234 567,89", normX: 0.4421, normY: 0.3790, lat: "33.57° N", lon: "7.58° W"},
+        {country: "Australia", flag: "🇦🇺", city: "Sydney", capital: "Canberra", region: "Australia", zone: "Sydney", tz: "Australia/Sydney (AEST)", offset: "+11:00", hours: 11.0, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8842, normY: 0.7339, lat: "33.86° S", lon: "151.20° E"},
+        {country: "Australia", flag: "🇦🇺", city: "Melbourne", capital: "Canberra", region: "Australia", zone: "Melbourne", tz: "Australia/Melbourne (AEST)", offset: "+11:00", hours: 11.0, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8684, normY: 0.7581, lat: "37.81° S", lon: "144.96° E"},
+        {country: "Australia", flag: "🇦🇺", city: "Perth", capital: "Canberra", region: "Australia", zone: "Perth", tz: "Australia/Perth (AWST)", offset: "+08:00", hours: 8.0, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8000, normY: 0.7177, lat: "31.95° S", lon: "115.86° E"},
+        {country: "Australia", flag: "🇦🇺", city: "Brisbane", capital: "Canberra", region: "Australia", zone: "Brisbane", tz: "Australia/Brisbane (AEST)", offset: "+10:00", hours: 10.0, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8895, normY: 0.6935, lat: "27.47° S", lon: "153.02° E"},
+        {country: "Australia", flag: "🇦🇺", city: "Adelaide", capital: "Canberra", region: "Australia", zone: "Adelaide", tz: "Australia/Adelaide (ACST)", offset: "+10:30", hours: 10.5, locale: "en_AU.UTF-8", currency: "$ (AUD)", num: "1,234,567.89", normX: 0.8579, normY: 0.7419, lat: "34.92° S", lon: "138.60° E"},
+        {country: "New Zealand", flag: "🇳🇿", city: "Auckland", capital: "Wellington", region: "Pacific", zone: "Auckland", tz: "Pacific/Auckland (NZDT)", offset: "+13:00", hours: 13.0, locale: "en_NZ.UTF-8", currency: "$ (NZD)", num: "1,234,567.89", normX: 0.9579, normY: 0.7823, lat: "36.84° S", lon: "174.76° E"},
+        {country: "United States", flag: "🇺🇸", city: "Honolulu", capital: "Washington, D.C.", region: "Pacific", zone: "Honolulu", tz: "Pacific/Honolulu (HST)", offset: "-10:00", hours: -10.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.0737, normY: 0.4032, lat: "21.30° N", lon: "157.85° W"},
+        {country: "Fiji", flag: "🇫🇯", city: "Fiji", capital: "Suva", region: "Pacific", zone: "Fiji", tz: "Pacific/Fiji (FJT)", offset: "+12:00", hours: 12.0, locale: "en_FJ.UTF-8", currency: "FJ$", num: "1,234,567.89", normX: 0.9632, normY: 0.6129, lat: "18.14° S", lon: "178.44° E"},
+        {country: "Guam", flag: "🇬🇺", city: "Guam", capital: "Hagåtña", region: "Pacific", zone: "Guam", tz: "Pacific/Guam (ChST)", offset: "+10:00", hours: 10.0, locale: "en_US.UTF-8", currency: "$ (USD)", num: "1,234,567.89", normX: 0.8947, normY: 0.4758, lat: "13.44° N", lon: "144.79° E"}
+    ]
+
+    property real markerNormX: 0.7105
+    property real markerNormY: 0.4274
+    property bool markerInitialized: true
+
+    function selectCityByIndex(idx) {
+        if (idx < 0 || idx >= root.citiesGeoData.length) return
+        var c = root.citiesGeoData[idx]
+        root.selectedRegion = c.region
+        root.selectedZone = c.zone
+        root.selectedLocale = c.locale
+        root.selectedCountry = c.country
+        root.selectedFlag = c.flag
+        root.selectedCapital = c.capital
+        root.selectedTzName = c.tz
+        root.selectedUtcOffset = c.offset
+        root.selectedOffsetHours = c.hours
+        root.selectedCurrency = c.currency
+        root.selectedNumFormat = c.num
+        root.selectedLatLon = c.lat + ", " + c.lon
+        root.markerNormX = c.normX
+        root.markerNormY = c.normY
+        root.markerInitialized = true
+        root.updateCityClock()
+        if (c.country === "Germany" || c.country === "Switzerland") root.setKeyboardLayout("German (QWERTZ)")
+        else if (c.country === "France") root.setKeyboardLayout("French (AZERTY)")
+        else if (c.country === "Spain") root.setKeyboardLayout("Spanish")
+        else if (c.country === "Japan") root.setKeyboardLayout("Japanese (Kana)")
+        else if (c.country === "United Kingdom") root.setKeyboardLayout("English (UK)")
+    }
+
+    function selectCityByName(cityName) {
+        for (var i = 0; i < root.citiesGeoData.length; i++) {
+            if (root.citiesGeoData[i].city === cityName || root.citiesGeoData[i].zone === cityName) {
+                root.selectCityByIndex(i)
+                return
+            }
+        }
+    }
+
+    function findNearestCity(clickNormX, clickNormY) {
+        var best = -1, bestDist = 1e9
+        for (var i = 0; i < root.citiesGeoData.length; i++) {
+            var dx = root.citiesGeoData[i].normX - clickNormX
+            var dy = root.citiesGeoData[i].normY - clickNormY
+            var d = dx*dx + dy*dy
+            if (d < bestDist) { bestDist = d; best = i }
+        }
+        return best
+    }
+
+    function updateCityClock() {
+        var date = new Date()
+        var utc = date.getTime() + (date.getTimezoneOffset() * 60000)
+        var cityDate = new Date(utc + (3600000 * root.selectedOffsetHours))
+        root.selectedCityLocalTime = Qt.formatTime(cityDate, "hh:mm:ss AP")
+    }
+
+    // Form data: Section 3 (Keyboard Dynamic Layout Models)
     property string selectedKeyModel: "Generic 105-Key PC (intl.)"
     property string selectedKeyLayout: "English (US)"
     property string selectedKeyVariant: "Default"
     property string keyTestText: "Umbrella Hive Terminal Security Protocol v1.0"
     property string lastPressedKey: ""
+
+function setKeyboardLayout(layoutName) {
+        root.selectedKeyLayout = layoutName
+        var v = root.getVariantsForLayout(layoutName)
+        root.selectedKeyVariant = v[0]
+    }
+
+    function getVariantsForLayout(layout) {
+        if (layout === "English (US)") return ["Default", "altgr-intl (with dead keys)", "Dvorak", "Colemak", "Workman"]
+        if (layout === "English (UK)") return ["Default", "Extended (AltGr)", "Dvorak", "Colemak"]
+        if (layout === "German (QWERTZ)") return ["Default", "No Dead Keys", "Dvorak (German)", "Macintosh"]
+        if (layout === "French (AZERTY)") return ["Default", "AFNOR (NF Z71-300)", "Alternative", "Bépo (Dvorak-fr)"]
+        if (layout === "Spanish") return ["Default (Spain)", "Latin American", "No Dead Keys", "Dvorak (Spanish)"]
+        if (layout === "Hindi (InScript)") return ["Default (InScript)", "Bolnagri (Phonetic)", "KaGaPa", "Remington"]
+        if (layout === "Japanese (Kana)") return ["Default (Kana)", "OADG 109A (Romaji)", "Kana Lock", "Alphanumeric"]
+        return ["Default"]
+    }
+
+    function getKbRow1(model) {
+        var isApple = (model === "Apple Magic Keyboard")
+        if (isApple) {
+            return [
+                {label: "esc", w: 38, isAccent: true},
+                {label: "F1 🔅", w: 32}, {label: "F2 🔆", w: 32}, {label: "F3 🪟", w: 32}, {label: "F4 🔍", w: 32},
+                {label: "F5 🎙️", w: 32}, {label: "F6 🌙", w: 32}, {label: "F7 ⏪", w: 32}, {label: "F8 ⏯️", w: 32},
+                {label: "F9 ⏩", w: 32}, {label: "F10 🔇", w: 32}, {label: "F11 🔉", w: 32}, {label: "F12 🔊", w: 32},
+                {label: "⏏", w: 32, special: true}
+            ]
+        }
+        return [
+            {label: "Esc", w: 38, isAccent: true},
+            {label: "F1", w: 32}, {label: "F2", w: 32}, {label: "F3", w: 32}, {label: "F4", w: 32},
+            {label: "F5", w: 32}, {label: "F6", w: 32}, {label: "F7", w: 32}, {label: "F8", w: 32},
+            {label: "F9", w: 32}, {label: "F10", w: 32}, {label: "F11", w: 32}, {label: "F12", w: 32},
+            {label: "PrtSc", w: 32, special: true}
+        ]
+    }
+
+    function getKbRow2(layout, variant, model) {
+        var bkspLabel = (model === "Apple Magic Keyboard") ? "delete" : "Bksp"
+        var keys = []
+
+        if (layout === "German (QWERTZ)") {
+            if (variant.indexOf("Dvorak") !== -1) {
+                keys = [{label:"^"}, {label:"1"}, {label:"2"}, {label:"3"}, {label:"4"}, {label:"5"}, {label:"6"}, {label:"7"}, {label:"8"}, {label:"9"}, {label:"0"}, {label:"["}, {label:"]"}]
+            } else {
+                keys = [{label:"^", sub:"°"}, {label:"1", sub:"!"}, {label:"2", sub:"\""}, {label:"3", sub:"§"}, {label:"4", sub:"$"}, {label:"5", sub:"%"}, {label:"6", sub:"&"}, {label:"7", sub:"/"}, {label:"8", sub:"("}, {label:"9", sub:")"}, {label:"0", sub:"="}, {label:"ß", sub:"?"}, {label:"´", sub:"`"}]
+            }
+        } else if (layout === "French (AZERTY)") {
+            if (variant.indexOf("Bépo") !== -1) {
+                keys = [{label:"$", sub:"#"}, {label:"\"", sub:"1"}, {label:"«", sub:"2"}, {label:"»", sub:"3"}, {label:"(", sub:"4"}, {label:")", sub:"5"}, {label:"@", sub:"6"}, {label:"+", sub:"7"}, {label:"-", sub:"8"}, {label:"/", sub:"9"}, {label:"*", sub:"0"}, {label:"=", sub:"°"}, {label:"%", sub:"`"}]
+            } else {
+                keys = [{label:"²"}, {label:"&", sub:"1"}, {label:"é", sub:"2"}, {label:"\"", sub:"3"}, {label:"'", sub:"4"}, {label:"(", sub:"5"}, {label:"-", sub:"6"}, {label:"è", sub:"7"}, {label:"_", sub:"8"}, {label:"ç", sub:"9"}, {label:"à", sub:"0"}, {label:")", sub:"°"}, {label:"=", sub:"+"}]
+            }
+        } else if (layout === "Spanish") {
+            if (variant.indexOf("Latin") !== -1) {
+                keys = [{label:"|", sub:"°"}, {label:"1", sub:"!"}, {label:"2", sub:"\""}, {label:"3", sub:"#"}, {label:"4", sub:"$"}, {label:"5", sub:"%"}, {label:"6", sub:"&"}, {label:"7", sub:"/"}, {label:"8", sub:"("}, {label:"9", sub:")"}, {label:"0", sub:"="}, {label:"'", sub:"?"}, {label:"¿", sub:"¡"}]
+            } else if (variant.indexOf("Dvorak") !== -1) {
+                keys = [{label:"º"}, {label:"1"}, {label:"2"}, {label:"3"}, {label:"4"}, {label:"5"}, {label:"6"}, {label:"7"}, {label:"8"}, {label:"9"}, {label:"0"}, {label:"["}, {label:"]"}]
+            } else {
+                keys = [{label:"º", sub:"ª"}, {label:"1", sub:"!"}, {label:"2", sub:"\""}, {label:"3", sub:"·"}, {label:"4", sub:"$"}, {label:"5", sub:"%"}, {label:"6", sub:"&"}, {label:"7", sub:"/"}, {label:"8", sub:"("}, {label:"9", sub:")"}, {label:"0", sub:"="}, {label:"'", sub:"?"}, {label:"¡", sub:"¿"}]
+            }
+        } else if (layout === "English (UK)") {
+            if (variant.indexOf("Dvorak") !== -1) {
+                keys = [{label:"`"}, {label:"1"}, {label:"2"}, {label:"3"}, {label:"4"}, {label:"5"}, {label:"6"}, {label:"7"}, {label:"8"}, {label:"9"}, {label:"0"}, {label:"["}, {label:"]"}]
+            } else {
+                keys = [{label:"`", sub:"¬"}, {label:"1", sub:"!"}, {label:"2", sub:"\""}, {label:"3", sub:"£"}, {label:"4", sub:"$"}, {label:"5", sub:"%"}, {label:"6", sub:"^"}, {label:"7", sub:"&"}, {label:"8", sub:"*"}, {label:"9", sub:"("}, {label:"0", sub:")"}, {label:"-", sub:"_"}, {label:"=", sub:"+"}]
+            }
+        } else if (layout === "Hindi (InScript)") {
+            if (variant.indexOf("Bolnagri") !== -1 || variant.indexOf("KaGaPa") !== -1) {
+                keys = [{label:"`"}, {label:"१"}, {label:"२"}, {label:"३"}, {label:"४"}, {label:"५"}, {label:"६"}, {label:"७"}, {label:"८"}, {label:"९"}, {label:"०"}, {label:"-"}, {label:"="}]
+            } else {
+                keys = [{label:"ृ"}, {label:"१"}, {label:"२"}, {label:"३"}, {label:"४"}, {label:"५"}, {label:"६"}, {label:"७"}, {label:"८"}, {label:"९"}, {label:"०"}, {label:"-"}, {label:"ृ"}]
+            }
+        } else if (layout === "Japanese (Kana)") {
+            if (variant.indexOf("Romaji") !== -1 || variant.indexOf("Alphanumeric") !== -1) {
+                keys = [{label:"半角"}, {label:"1"}, {label:"2"}, {label:"3"}, {label:"4"}, {label:"5"}, {label:"6"}, {label:"7"}, {label:"8"}, {label:"9"}, {label:"0"}, {label:"-"}, {label:"^"}]
+            } else {
+                keys = [{label:"半角"}, {label:"ぬ"}, {label:"ふ"}, {label:"あ"}, {label:"う"}, {label:"え"}, {label:"お"}, {label:"या"}, {label:"ゆ"}, {label:"よ"}, {label:"わ"}, {label:"ほ"}, {label:"へ"}]
+            }
+        } else {
+            if (variant.indexOf("Dvorak") !== -1) {
+                keys = [{label:"`"}, {label:"1"}, {label:"2"}, {label:"3"}, {label:"4"}, {label:"5"}, {label:"6"}, {label:"7"}, {label:"8"}, {label:"9"}, {label:"0"}, {label:"["}, {label:"]"}]
+            } else if (variant.indexOf("altgr") !== -1) {
+                keys = [{label:"`", sub:"~"}, {label:"1", sub:"¡"}, {label:"2", sub:"²"}, {label:"3", sub:"³"}, {label:"4", sub:"¤"}, {label:"5", sub:"€"}, {label:"6", sub:"¼"}, {label:"7", sub:"½"}, {label:"8", sub:"¾"}, {label:"9", sub:"‘"}, {label:"0", sub:"’"}, {label:"-", sub:"¥"}, {label:"=", sub:"×"}]
+            } else {
+                keys = [{label:"`", sub:"~"}, {label:"1", sub:"!"}, {label:"2", sub:"@"}, {label:"3", sub:"#"}, {label:"4", sub:"$"}, {label:"5", sub:"%"}, {label:"6", sub:"^"}, {label:"7", sub:"&"}, {label:"8", sub:"*"}, {label:"9", sub:"("}, {label:"0", sub:")"}, {label:"-", sub:"_"}, {label:"=", sub:"+"}]
+            }
+        }
+
+        for (var i = 0; i < keys.length; i++) {
+            keys[i].w = 32
+        }
+        keys.push({label: bkspLabel, w: 46, special: true})
+        keys.push({label: "Del", w: 32, special: true})
+        return keys
+    }
+
+    function getKbRow3(layout, variant, model) {
+        var keys = [{label: "Tab", w: 46, special: true}]
+        var row = []
+
+        if (layout === "German (QWERTZ)") {
+            if (variant.indexOf("Dvorak") !== -1) {
+                row = ["'", ",", ".", "P", "Y", "F", "G", "C", "R", "L", "/", "@", "\\"]
+            } else {
+                row = ["Q", "W", "E", "R", "T", "Z", "U", "I", "O", "P", "Ü", "+", "#"]
+            }
+        } else if (layout === "French (AZERTY)") {
+            if (variant.indexOf("Bépo") !== -1) {
+                row = ["B", "É", "P", "O", "È", "^", "V", "D", "L", "J", "Z", "W", "\\"]
+            } else {
+                row = ["A", "Z", "E", "R", "T", "Y", "U", "I", "O", "P", "^", "$", "*"]
+            }
+        } else if (layout === "Spanish") {
+            if (variant.indexOf("Latin") !== -1) {
+                row = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "´", "+", "}"]
+            } else if (variant.indexOf("Dvorak") !== -1) {
+                row = ["'", ",", ".", "P", "Y", "F", "G", "C", "R", "L", "/", "=", "\\"]
+            } else {
+                row = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "`", "+", "ç"]
+            }
+        } else if (layout === "English (UK)") {
+            if (variant.indexOf("Dvorak") !== -1) {
+                row = ["'", ",", ".", "P", "Y", "F", "G", "C", "R", "L", "/", "=", "#"]
+            } else if (variant.indexOf("Colemak") !== -1) {
+                row = ["Q", "W", "F", "P", "G", "J", "L", "U", "Y", ";", "[", "]", "#"]
+            } else {
+                row = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", "#"]
+            }
+        } else if (layout === "Hindi (InScript)") {
+            if (variant.indexOf("Bolnagri") !== -1 || variant.indexOf("KaGaPa") !== -1) {
+                row = ["क", "व", "ए", "र", "ट", "य", "उ", "इ", "ओ", "प", "[", "]", "\\"]
+            } else {
+                row = ["ौ", "ै", "ा", "ी", "ू", "ब", "ह", "ग", "द", "ज", "ड", "़", "ॉ"]
+            }
+        } else if (layout === "Japanese (Kana)") {
+            if (variant.indexOf("Romaji") !== -1 || variant.indexOf("Alphanumeric") !== -1) {
+                row = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "@", "[", "\\"]
+            } else {
+                row = ["た", "て", "い", "す", "か", "ん", "な", "に", "ら", "せ", "゛", "゜", "む"]
+            }
+        } else {
+            if (variant.indexOf("Dvorak") !== -1) {
+                row = ["'", ",", ".", "P", "Y", "F", "G", "C", "R", "L", "/", "=", "\\"]
+            } else if (variant.indexOf("Colemak") !== -1) {
+                row = ["Q", "W", "F", "P", "G", "J", "L", "U", "Y", ";", "[", "]", "\\"]
+            } else if (variant.indexOf("Workman") !== -1) {
+                row = ["Q", "D", "R", "W", "B", "J", "F", "U", "P", ";", "[", "]", "\\"]
+            } else {
+                row = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", "\\"]
+            }
+        }
+
+        for (var i = 0; i < row.length; i++) {
+            var item = {label: row[i], w: (i === row.length - 1 ? 34 : 32)}
+            if (layout === "German (QWERTZ)" && row[i] === "E") item.sub = "€"
+            if (layout === "English (US)" && variant.indexOf("altgr") !== -1 && row[i] === "E") item.sub = "€"
+            keys.push(item)
+        }
+        keys.push({label: "PgUp", w: 32, special: true})
+        return keys
+    }
+
+    function getKbRow4(layout, variant, model) {
+        var enterLabel = (model === "Apple Magic Keyboard") ? "return" : "Enter"
+        var capsLabel = (variant.indexOf("Colemak") !== -1) ? "Bksp" : "Caps"
+        var keys = [{label: capsLabel, w: 52, special: true}]
+        var row = []
+
+        if (layout === "German (QWERTZ)") {
+            if (variant.indexOf("Dvorak") !== -1) {
+                row = ["U", "I", "A", "E", "O", "S", "N", "R", "T", "D", "Y"]
+            } else {
+                row = ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"]
+            }
+        } else if (layout === "French (AZERTY)") {
+            if (variant.indexOf("Bépo") !== -1) {
+                row = ["A", "U", "I", "E", ",", "C", "T", "S", "R", "N", "M"]
+            } else {
+                row = ["Q", "S", "D", "F", "G", "H", "J", "K", "L", "M", "ù"]
+            }
+        } else if (layout === "Spanish") {
+            if (variant.indexOf("Latin") !== -1) {
+                row = ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ñ", "{"]
+            } else if (variant.indexOf("Dvorak") !== -1) {
+                row = ["A", "O", "E", "U", "I", "D", "H", "T", "N", "S", "-"]
+            } else {
+                row = ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ñ", "´"]
+            }
+        } else if (layout === "English (UK)") {
+            if (variant.indexOf("Dvorak") !== -1) {
+                row = ["A", "O", "E", "U", "I", "D", "H", "T", "N", "S", "-"]
+            } else if (variant.indexOf("Colemak") !== -1) {
+                row = ["A", "R", "S", "T", "D", "H", "N", "E", "I", "O", "'"]
+            } else {
+                row = ["A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'"]
+            }
+        } else if (layout === "Hindi (InScript)") {
+            if (variant.indexOf("Bolnagri") !== -1 || variant.indexOf("KaGaPa") !== -1) {
+                row = ["आ", "स", "द", "फ", "ग", "ह", "ज", "क", "ल", ";", "'"]
+            } else {
+                row = ["ो", "े", "्", "ि", "ु", "प", "र", "क", "त", "च", "ट"]
+            }
+        } else if (layout === "Japanese (Kana)") {
+            if (variant.indexOf("Romaji") !== -1 || variant.indexOf("Alphanumeric") !== -1) {
+                row = ["A", "S", "D", "F", "G", "H", "J", "K", "L", ";", ":"]
+            } else {
+                row = ["ち", "と", "し", "は", "き", "く", "ま", "の", "り", "れ", "け"]
+            }
+        } else {
+            if (variant.indexOf("Dvorak") !== -1) {
+                row = ["A", "O", "E", "U", "I", "D", "H", "T", "N", "S", "-"]
+            } else if (variant.indexOf("Colemak") !== -1) {
+                row = ["A", "R", "S", "T", "D", "H", "N", "E", "I", "O", "'"]
+            } else if (variant.indexOf("Workman") !== -1) {
+                row = ["A", "S", "H", "T", "G", "Y", "N", "E", "O", "I", "'"]
+            } else {
+                row = ["A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'"]
+            }
+        }
+
+        for (var i = 0; i < row.length; i++) {
+            keys.push({label: row[i], w: 32})
+        }
+        keys.push({label: enterLabel, w: 60, special: true, isAccent: true})
+        keys.push({label: "PgDn", w: 32, special: true})
+        return keys
+    }
+
+    function getKbRow5(layout, variant, model) {
+        var isIso = (model === "Generic 105-Key PC (intl.)")
+        var keys = [{label: "Shift", w: isIso ? 40 : 64, special: true}]
+
+        if (isIso) {
+            var isoKey = "<"
+            if (layout === "English (UK)") isoKey = "\\"
+            else if (layout === "French (AZERTY)" && variant.indexOf("Bépo") !== -1) isoKey = "Ê"
+            else if (layout === "Hindi (InScript)") isoKey = "ऽ"
+            else if (layout === "Japanese (Kana)") isoKey = "ろ"
+            keys.push({label: isoKey, w: 32})
+        }
+
+        var row = []
+        if (layout === "German (QWERTZ)") {
+            if (variant.indexOf("Dvorak") !== -1) {
+                row = ["Ü", "Q", "B", "P", "K", "M", "W", "V", "Z", "X"]
+            } else {
+                row = ["Y", "X", "C", "V", "B", "N", "M", ",", ".", "-"]
+            }
+        } else if (layout === "French (AZERTY)") {
+            if (variant.indexOf("Bépo") !== -1) {
+                row = ["À", "Y", "X", ":", "K", "?", "Q", "G", "H", "F"]
+            } else {
+                row = ["W", "X", "C", "V", "B", "N", ",", ";", ":", "!"]
+            }
+        } else if (layout === "Spanish") {
+            if (variant.indexOf("Dvorak") !== -1) {
+                row = [";", "Q", "J", "K", "X", "B", "M", "W", "V", "Z"]
+            } else {
+                row = ["Z", "X", "C", "V", "B", "N", "M", ",", ".", "-"]
+            }
+        } else if (layout === "English (UK)") {
+            if (variant.indexOf("Dvorak") !== -1) {
+                row = [";", "Q", "J", "K", "X", "B", "M", "W", "V", "Z"]
+            } else if (variant.indexOf("Colemak") !== -1) {
+                row = ["Z", "X", "C", "V", "B", "K", "M", ",", ".", "/"]
+            } else {
+                row = ["Z", "X", "C", "V", "B", "N", "M", ",", ".", "/"]
+            }
+        } else if (layout === "Hindi (InScript)") {
+            if (variant.indexOf("Bolnagri") !== -1 || variant.indexOf("KaGaPa") !== -1) {
+                row = ["ज़", "क्ष", "च", "भ", "ब", "न", "म", ",", ".", "/"]
+            } else {
+                row = ["ॆ", "ं", "म", "न", "व", "ल", "स", ",", ".", "य"]
+            }
+        } else if (layout === "Japanese (Kana)") {
+            if (variant.indexOf("Romaji") !== -1 || variant.indexOf("Alphanumeric") !== -1) {
+                row = ["Z", "X", "C", "V", "B", "N", "M", ",", ".", "/"]
+            } else {
+                row = ["つ", "さ", "そ", "ひ", "こ", "み", "も", "ね", "る", "め"]
+            }
+        } else {
+            if (variant.indexOf("Dvorak") !== -1) {
+                row = [";", "Q", "J", "K", "X", "B", "M", "W", "V", "Z"]
+            } else if (variant.indexOf("Colemak") !== -1) {
+                row = ["Z", "X", "C", "V", "B", "K", "M", ",", ".", "/"]
+            } else if (variant.indexOf("Workman") !== -1) {
+                row = ["Z", "X", "M", "C", "V", "K", "L", ",", ".", "/"]
+            } else {
+                row = ["Z", "X", "C", "V", "B", "N", "M", ",", ".", "/"]
+            }
+        }
+
+        for (var i = 0; i < row.length; i++) {
+            keys.push({label: row[i], w: 32})
+        }
+        keys.push({label: "Shift", w: isIso ? 46 : 56, special: true})
+        keys.push({label: "↑", w: 32, special: true, isArrow: true})
+        keys.push({label: "End", w: 32, special: true})
+        return keys
+    }
+
+    function getKbRow6(model) {
+        if (model === "Apple Magic Keyboard") {
+            return [
+                {label: "fn 🌐", w: 40, special: true, color: "#888888"},
+                {label: "control ⌃", w: 42, special: true, color: "#ffffff"},
+                {label: "option ⌥", w: 42, special: true, color: "#ffffff"},
+                {label: "command ⌘", w: 48, special: true, color: "#ffffff"},
+                {label: "SPACE", w: 180, isSpace: true, color: "#ffffff"},
+                {label: "command ⌘", w: 48, special: true, color: "#ffffff"},
+                {label: "option ⌥", w: 42, special: true, color: "#ffffff"},
+                {label: "←", w: 32, special: true, isArrow: true},
+                {label: "↓", w: 32, special: true, isArrow: true},
+                {label: "→", w: 32, special: true, isArrow: true}
+            ]
+        } else if (model === "Lenovo ThinkPad Keyboard") {
+            return [
+                {label: "Fn", w: 36, special: true, color: "#00d4ff"},
+                {label: "Ctrl", w: 40, special: true, color: "#ffffff"},
+                {label: "Super", w: 36, special: true, color: "#cc0000"},
+                {label: "Alt", w: 38, special: true, color: "#ffffff"},
+                {label: "SPACE", w: 188, isSpace: true, color: "#ffffff"},
+                {label: "AltGr", w: 38, special: true, color: "#ffffff"},
+                {label: "Ctrl", w: 40, special: true, color: "#ffffff"},
+                {label: "←", w: 32, special: true, isArrow: true},
+                {label: "↓", w: 32, special: true, isArrow: true},
+                {label: "→", w: 32, special: true, isArrow: true}
+            ]
+        } else if (model === "Generic 104-Key PC") {
+            return [
+                {label: "Ctrl", w: 40, special: true, color: "#ffffff"},
+                {label: "Super", w: 36, special: true, color: "#cc0000"},
+                {label: "Alt", w: 38, special: true, color: "#ffffff"},
+                {label: "SPACE", w: 190, isSpace: true, color: "#ffffff"},
+                {label: "Alt", w: 38, special: true, color: "#ffffff"},
+                {label: "Menu", w: 34, special: true, color: "#ffffff"},
+                {label: "Ctrl", w: 40, special: true, color: "#ffffff"},
+                {label: "←", w: 32, special: true, isArrow: true},
+                {label: "↓", w: 32, special: true, isArrow: true},
+                {label: "→", w: 32, special: true, isArrow: true}
+            ]
+        } else {
+            return [
+                {label: "Ctrl", w: 40, special: true, color: "#ffffff"},
+                {label: "Super", w: 36, special: true, color: "#cc0000"},
+                {label: "Alt", w: 38, special: true, color: "#ffffff"},
+                {label: "SPACE", w: 190, isSpace: true, color: "#ffffff"},
+                {label: "AltGr", w: 38, special: true, color: "#ffffff"},
+                {label: "Menu", w: 34, special: true, color: "#ffffff"},
+                {label: "Ctrl", w: 40, special: true, color: "#ffffff"},
+                {label: "←", w: 32, special: true, isArrow: true},
+                {label: "↓", w: 32, special: true, isArrow: true},
+                {label: "→", w: 32, special: true, isArrow: true}
+            ]
+        }
+    }
+
+    function handleVirtualKeyPress(k) {
+        root.lastPressedKey = k
+        if (k === "Bksp" || k === "delete" || k === "⌫") {
+            if (keyboardTestField.text.length > 0) {
+                keyboardTestField.text = keyboardTestField.text.slice(0, -1)
+            }
+        } else if (k === "SPACE") {
+            keyboardTestField.text += " "
+        } else if (k === "Enter" || k === "return") {
+            keyboardTestField.text += "\n"
+        } else if (k === "Tab") {
+            keyboardTestField.text += "    "
+        } else if (k === "TrackPoint") {
+            keyboardTestField.text += "•"
+        } else if (k === "←" || k === "Left") {
+            if (keyboardTestField.cursorPosition > 0) {
+                keyboardTestField.cursorPosition = keyboardTestField.cursorPosition - 1
+            }
+        } else if (k === "→" || k === "Right") {
+            if (keyboardTestField.cursorPosition < keyboardTestField.text.length) {
+                keyboardTestField.cursorPosition = keyboardTestField.cursorPosition + 1
+            }
+        } else if (k === "↑" || k === "Up") {
+            keyboardTestField.cursorPosition = 0
+        } else if (k === "↓" || k === "Down") {
+            keyboardTestField.cursorPosition = keyboardTestField.text.length
+        } else if (k === "Del") {
+            if (keyboardTestField.cursorPosition < keyboardTestField.text.length) {
+                var p = keyboardTestField.cursorPosition
+                keyboardTestField.text = keyboardTestField.text.slice(0, p) + keyboardTestField.text.slice(p + 1)
+                keyboardTestField.cursorPosition = p
+            }
+        } else if (k === "PgUp") {
+            keyboardTestField.cursorPosition = 0
+        } else if (k === "PgDn" || k === "End") {
+            keyboardTestField.cursorPosition = keyboardTestField.text.length
+        } else if (k.length === 1) {
+            keyboardTestField.text += k
+        }
+    }
+
+    property var kbRow1: getKbRow1(selectedKeyModel)
+    property var kbRow2: getKbRow2(selectedKeyLayout, selectedKeyVariant, selectedKeyModel)
+    property var kbRow3: getKbRow3(selectedKeyLayout, selectedKeyVariant, selectedKeyModel)
+    property var kbRow4: getKbRow4(selectedKeyLayout, selectedKeyVariant, selectedKeyModel)
+    property var kbRow5: getKbRow5(selectedKeyLayout, selectedKeyVariant, selectedKeyModel)
+    property var kbRow6: getKbRow6(selectedKeyModel)
 
     // Form data: Section 4 (Partitions)
     property string selectedTargetDisk: "/dev/nvme0n1 — 512.1 GB Umbrella NVMe SSD (Samsung 990 Pro)"
@@ -85,6 +603,8 @@ Window {
     property string selectedFilesystem: "Btrfs (subvolumes: @, @home, @snapshots, zstd)"
     property string selectedSwapOption: "Swap to file (8 GB)"
     property bool encryptSystem: false
+    property string selectedDiskDevice: selectedTargetDisk.indexOf(" — ") !== -1 ? selectedTargetDisk.split(" — ")[0] : "/dev/nvme0n1"
+    property string selectedDiskSize: selectedTargetDisk.indexOf(" — ") !== -1 ? (selectedTargetDisk.split(" — ")[1].split(" ")[0] + " " + selectedTargetDisk.split(" — ")[1].split(" ")[1]) : "512.1 GB"
 
     // Form data: Section 5 (Users)
     property string userFullName: "Umbrella Operative"
@@ -137,6 +657,7 @@ Window {
         onTriggered: {
             var date = new Date()
             root.currentClockString = Qt.formatTime(date, "hh:mm:ss AP")
+            root.updateCityClock()
         }
     }
 
@@ -195,7 +716,7 @@ Window {
     }
 
     function getInstallStepText() {
-        if (root.installProgress < 0.15) return "Partitioning target NVMe/SSD drive (/dev/nvme0n1)..."
+        if (root.installProgress < 0.15) return "Partitioning target drive (" + root.selectedDiskDevice + ")..."
         if (root.installProgress < 0.35) return "Creating Btrfs subvolumes (@, @home, @snapshots, @var)..."
         if (root.installProgress < 0.60) return "Unpacking system image (airootfs.sfs)..."
         if (root.installProgress < 0.75) return "Configuring Red Queen HUD, KDE Plasma 6 & Zsh shell..."
@@ -697,8 +1218,9 @@ Window {
                                 }
                             }
 
-                            // Interactive World Map Canvas
+                                                        // High-Resolution Interactive Vector World Map (Political Boundaries)
                             Rectangle {
+                                id: mapContainer
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
                                 radius: 6
@@ -707,117 +1229,200 @@ Window {
                                 border.width: 1
                                 clip: true
 
-                                // World Map Vector Background Grid
-                                Canvas {
-                                    id: mapCanvas
+                                // SVG Political World Map Background (crisp vector with borders)
+                                Image {
+                                    id: worldMapSvg
                                     anchors.fill: parent
-                                    onPaint: {
-                                        var ctx = getContext("2d")
-                                        ctx.clearRect(0, 0, width, height)
+                                    source: "../assets/calamares/world-map-redqueen.svg"
+                                    fillMode: Image.Stretch
+                                    smooth: true
+                                    mipmap: true
+                                }
 
-                                        // Draw cybernetic grid
-                                        ctx.strokeStyle = "#1a0404"
-                                        ctx.lineWidth = 1
-                                        for (var x = 0; x < width; x += 40) {
-                                            ctx.beginPath()
-                                            ctx.moveTo(x, 0)
-                                            ctx.lineTo(x, height)
-                                            ctx.stroke()
+                                // Interactive Click & Hover MouseArea across entire world
+                                MouseArea {
+                                    id: mapMouseArea
+                                    anchors.fill: parent
+                                    cursorShape: Qt.CrossCursor
+                                    hoverEnabled: true
+
+                                    onClicked: function(mouse) {
+                                        var nx = mouse.x / width
+                                        var ny = mouse.y / height
+                                        var idx = root.findNearestCity(nx, ny)
+                                        if (idx >= 0) {
+                                            root.selectCityByIndex(idx)
                                         }
-                                        for (var y = 0; y < height; y += 40) {
-                                            ctx.beginPath()
-                                            ctx.moveTo(0, y)
-                                            ctx.lineTo(width, y)
-                                            ctx.stroke()
-                                        }
-
-                                        // Equator & Prime Meridian
-                                        ctx.strokeStyle = "#441111"
-                                        ctx.lineWidth = 1.5
-                                        ctx.beginPath()
-                                        ctx.moveTo(0, height / 2)
-                                        ctx.lineTo(width, height / 2)
-                                        ctx.stroke()
-
-                                        ctx.beginPath()
-                                        ctx.moveTo(width / 2, 0)
-                                        ctx.lineTo(width / 2, height)
-                                        ctx.stroke()
                                     }
                                 }
 
-                                // Interactive Radar / Target Ring on Selected Zone
+                                // City Hub Glowing Dots across all major world countries
+                                Repeater {
+                                    model: root.citiesGeoData
+
+                                    Item {
+                                        x: modelData.normX * mapContainer.width - 5
+                                        y: modelData.normY * mapContainer.height - 5
+                                        width: 10
+                                        height: 10
+
+                                        property bool isSelected: (modelData.zone === root.selectedZone)
+
+                                        // Outer pulsing halo on selected
+                                        Rectangle {
+                                            anchors.centerIn: parent
+                                            width: isSelected ? 18 : 6
+                                            height: isSelected ? 18 : 6
+                                            radius: width / 2
+                                            color: isSelected ? "#40ff0000" : "#1a880000"
+                                            border.color: isSelected ? "#ff3333" : "#661111"
+                                            border.width: 1
+                                            Behavior on width { NumberAnimation { duration: 200 } }
+                                            Behavior on height { NumberAnimation { duration: 200 } }
+                                        }
+
+                                        // Center core dot
+                                        Rectangle {
+                                            anchors.centerIn: parent
+                                            width: isSelected ? 6 : 3
+                                            height: isSelected ? 3 : 3
+                                            radius: width / 2
+                                            color: isSelected ? "#ffffff" : "#cc3333"
+                                        }
+
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: root.selectCityByIndex(index)
+                                        }
+                                    }
+                                }
+
+                                // Animated Target Radar Reticle on Selected City
                                 Item {
-                                    id: targetRing
-                                    width: 120
-                                    height: 120
-                                    anchors.centerIn: parent
+                                    id: targetReticle
+                                    width: 80
+                                    height: 80
+                                    x: root.markerNormX * mapContainer.width - 40
+                                    y: root.markerNormY * mapContainer.height - 40
+                                    visible: root.markerInitialized
 
+                                    Behavior on x { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
+                                    Behavior on y { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
+
+                                    // Outer scanner ring
                                     Rectangle {
                                         anchors.centerIn: parent
-                                        width: 16
-                                        height: 16
-                                        radius: 8
-                                        color: "#ff2222"
-                                        border.color: "#ffffff"
-                                        border.width: 2
-                                    }
-
-                                    Rectangle {
-                                        anchors.centerIn: parent
-                                        width: 50
-                                        height: 50
-                                        radius: 25
+                                        width: 56; height: 56; radius: 28
                                         color: "transparent"
-                                        border.color: "#cc0000"
+                                        border.color: "#ff2222"
                                         border.width: 1.5
-                                        opacity: 0.8
+                                        opacity: 0.7
                                     }
 
+                                    // Inner targeting circle
                                     Rectangle {
                                         anchors.centerIn: parent
-                                        width: 90
-                                        height: 90
-                                        radius: 45
-                                        color: "transparent"
-                                        border.color: "#ff3333"
-                                        border.width: 1
-                                        opacity: 0.4
+                                        width: 24; height: 24; radius: 12
+                                        color: "#22ff0000"
+                                        border.color: "#ffffff"
+                                        border.width: 1.5
                                     }
+
+                                    // Center red dot
+                                    Rectangle {
+                                        anchors.centerIn: parent
+                                        width: 6; height: 6; radius: 3
+                                        color: "#ff2222"
+                                    }
+
+                                    // Crosshairs
+                                    Rectangle { anchors.centerIn: parent; width: 1; height: 64; color: "#aa2222" }
+                                    Rectangle { anchors.centerIn: parent; width: 64; height: 1; color: "#aa2222" }
                                 }
 
-                                // World Map HUD overlay text
+                                // COUNTRY DOSSIER CARD (Top-Left HUD - inspired by worldmap.page)
                                 Rectangle {
                                     anchors.left: parent.left
                                     anchors.top: parent.top
                                     anchors.margins: 12
-                                    width: 260
-                                    height: 70
-                                    radius: 4
+                                    width: 320
+                                    height: 100
+                                    radius: 5
                                     color: "#180303"
-                                    opacity: 0.92
-                                    border.color: "#551111"
+                                    opacity: 0.94
+                                    border.color: "#881a1a"
                                     border.width: 1
 
                                     ColumnLayout {
                                         anchors.fill: parent
                                         anchors.margins: 8
-                                        spacing: 2
-                                        Text {
-                                            text: "GEO COORDINATES & TIMEZONE"
-                                            font.pixelSize: 9
-                                            font.bold: true
-                                            font.family: "Monospace"
-                                            color: "#ff3333"
+                                        spacing: 3
+
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 8
+                                            Text {
+                                                text: root.selectedFlag
+                                                font.pixelSize: 22
+                                            }
+                                            ColumnLayout {
+                                                spacing: 0
+                                                Text {
+                                                    text: root.selectedCountry.toUpperCase()
+                                                    font.pixelSize: 13
+                                                    font.bold: true
+                                                    font.letterSpacing: 1
+                                                    color: "#ffffff"
+                                                }
+                                                Text {
+                                                    text: "Capital: " + root.selectedCapital + " • " + root.selectedZone
+                                                    font.pixelSize: 9
+                                                    font.family: "Monospace"
+                                                    color: "#dd8888"
+                                                }
+                                            }
+                                            Item { Layout.fillWidth: true }
+                                            Rectangle {
+                                                height: 18
+                                                Layout.preferredWidth: tzBadgeText.contentWidth + 10
+                                                radius: 3
+                                                color: "#2b0606"
+                                                border.color: "#cc0000"
+                                                Text {
+                                                    id: tzBadgeText
+                                                    anchors.centerIn: parent
+                                                    text: root.selectedUtcOffset
+                                                    font.pixelSize: 9
+                                                    font.bold: true
+                                                    font.family: "Monospace"
+                                                    color: "#00ff66"
+                                                }
+                                            }
                                         }
-                                        Text {
-                                            text: "ACTIVE ZONE: " + root.selectedRegion + " / " + root.selectedZone
-                                            font.pixelSize: 11
-                                            font.bold: true
-                                            color: "#ffffff"
+
+                                        Rectangle { Layout.fillWidth: true; height: 1; color: "#330808" }
+
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            Text {
+                                                text: "LOCAL TIME: " + root.selectedCityLocalTime
+                                                font.pixelSize: 10
+                                                font.bold: true
+                                                font.family: "Monospace"
+                                                color: "#00ff66"
+                                            }
+                                            Item { Layout.fillWidth: true }
+                                            Text {
+                                                text: root.selectedLatLon
+                                                font.pixelSize: 9
+                                                font.family: "Monospace"
+                                                color: "#888888"
+                                            }
                                         }
+
                                         Text {
-                                            text: "LOCAL TIME: " + root.currentClockString + " | UTC OFFSET"
+                                            text: "Timezone: " + root.selectedTzName + " • " + root.selectedLocale
                                             font.pixelSize: 9
                                             font.family: "Monospace"
                                             color: "#aaaaaa"
@@ -825,46 +1430,56 @@ Window {
                                     }
                                 }
 
-                                // Locale Format Info Card (Bottom-Right)
+                                // LOCALE & FORMATS CARD (Bottom-Right HUD)
                                 Rectangle {
                                     anchors.right: parent.right
                                     anchors.bottom: parent.bottom
                                     anchors.margins: 12
                                     width: 280
-                                    height: 80
-                                    radius: 4
+                                    height: 82
+                                    radius: 5
                                     color: "#180303"
-                                    opacity: 0.92
-                                    border.color: "#551111"
+                                    opacity: 0.94
+                                    border.color: "#881a1a"
                                     border.width: 1
 
                                     ColumnLayout {
                                         anchors.fill: parent
                                         anchors.margins: 8
                                         spacing: 2
-                                        Text {
-                                            text: "LOCALE FORMATS PREVIEW"
-                                            font.pixelSize: 9
-                                            font.bold: true
-                                            font.family: "Monospace"
-                                            color: "#00cc66"
+
+                                        RowLayout {
+                                            Text { text: "LOCALE FORMATS PREVIEW"; font.pixelSize: 9; font.bold: true; font.family: "Monospace"; color: "#ff3333" }
+                                            Item { Layout.fillWidth: true }
+                                            Text { text: root.selectedLocale; font.pixelSize: 9; font.family: "Monospace"; color: "#00cc66" }
                                         }
-                                        Text {
-                                            text: "Numbers: 1,234,567.89 • Currency: ₹ / $"
-                                            font.pixelSize: 10
-                                            color: "#cccccc"
-                                        }
-                                        Text {
-                                            text: "Date: Friday, 23 October 2026"
-                                            font.pixelSize: 10
-                                            color: "#cccccc"
-                                        }
-                                        Text {
-                                            text: "System Locale: " + root.selectedLocale
-                                            font.pixelSize: 9
-                                            font.family: "Monospace"
-                                            color: "#888888"
-                                        }
+
+                                        Text { text: "Numbers: " + root.selectedNumFormat + " • Currency: " + root.selectedCurrency; font.pixelSize: 10; color: "#cccccc" }
+                                        Text { text: "Date: Friday, 23 October 2026"; font.pixelSize: 10; color: "#cccccc" }
+                                        Text { text: "Active Zone: " + root.selectedRegion + " / " + root.selectedZone; font.pixelSize: 9; font.family: "Monospace"; color: "#888888" }
+                                    }
+                                }
+
+                                // Top-Right HUD Tag: Click Instruction
+                                Rectangle {
+                                    anchors.right: parent.right
+                                    anchors.top: parent.top
+                                    anchors.margins: 12
+                                    height: 22
+                                    width: hintTxt.contentWidth + 14
+                                    radius: 3
+                                    color: "#200404"
+                                    border.color: "#cc0000"
+                                    border.width: 1
+
+                                    Text {
+                                        id: hintTxt
+                                        anchors.centerIn: parent
+                                        text: "CLICK ANY COUNTRY TO ACQUIRE TARGET"
+                                        font.pixelSize: 9
+                                        font.bold: true
+                                        font.family: "Monospace"
+                                        color: "#ff4444"
                                     }
                                 }
                             }
@@ -896,6 +1511,7 @@ Window {
                                             if (zones && zones.length > 0) {
                                                 zoneCombo.model = zones
                                                 root.selectedZone = zones[0]
+                                                root.selectCityByName(zones[0])
                                             }
                                         }
                                         background: Rectangle {
@@ -932,9 +1548,7 @@ Window {
                                         currentIndex: model ? model.indexOf(root.selectedZone) : 0
                                         onActivated: {
                                             root.selectedZone = currentText
-                                            if (root.selectedZone === "Kolkata") root.selectedLocale = "en_IN.UTF-8"
-                                            else if (root.selectedRegion === "America") root.selectedLocale = "en_US.UTF-8"
-                                            else if (root.selectedRegion === "Europe") root.selectedLocale = "en_GB.UTF-8"
+                                            root.selectCityByName(currentText)
                                         }
                                         background: Rectangle {
                                             color: "#1a0404"
@@ -983,286 +1597,443 @@ Window {
                             }
 
                             // Model & Layout Selectors Row
-                            RowLayout {
-                                Layout.fillWidth: true
-                                spacing: 14
-
-                                ColumnLayout {
-                                    Layout.fillWidth: true
-                                    spacing: 4
-                                    Text {
-                                        text: "KEYBOARD MODEL:"
-                                        font.pixelSize: 10
-                                        font.bold: true
-                                        font.family: "Monospace"
-                                        color: "#cc3333"
-                                    }
-                                    ComboBox {
-                                        id: modelCombo
-                                        Layout.fillWidth: true
-                                        Layout.preferredHeight: 32
-                                        model: ["Generic 105-Key PC (intl.)", "Generic 104-Key PC", "Lenovo ThinkPad Keyboard", "Apple Magic Keyboard"]
-                                        currentIndex: 0
-                                        onActivated: root.selectedKeyModel = currentText
-                                        background: Rectangle { color: "#180404"; radius: 4; border.color: "#441111"; border.width: 1 }
-                                        contentItem: Text { leftPadding: 10; text: modelCombo.displayText; color: "#fff"; verticalAlignment: Text.AlignVCenter }
-                                    }
-                                }
-
-                                ColumnLayout {
-                                    Layout.fillWidth: true
-                                    spacing: 4
-                                    Text {
-                                        text: "KEYBOARD LAYOUT:"
-                                        font.pixelSize: 10
-                                        font.bold: true
-                                        font.family: "Monospace"
-                                        color: "#cc3333"
-                                    }
-                                    ComboBox {
-                                        id: layoutCombo
-                                        Layout.fillWidth: true
-                                        Layout.preferredHeight: 32
-                                        model: ["English (US)", "English (UK)", "German (QWERTZ)", "French (AZERTY)", "Spanish", "Hindi (InScript)", "Japanese (Kana)"]
-                                        currentIndex: 0
-                                        onActivated: root.selectedKeyLayout = currentText
-                                        background: Rectangle { color: "#180404"; radius: 4; border.color: "#441111"; border.width: 1 }
-                                        contentItem: Text { leftPadding: 10; text: layoutCombo.displayText; color: "#fff"; verticalAlignment: Text.AlignVCenter }
-                                    }
-                                }
-
-                                ColumnLayout {
-                                    Layout.fillWidth: true
-                                    spacing: 4
-                                    Text {
-                                        text: "VARIANT:"
-                                        font.pixelSize: 10
-                                        font.bold: true
-                                        font.family: "Monospace"
-                                        color: "#cc3333"
-                                    }
-                                    ComboBox {
-                                        id: variantCombo
-                                        Layout.fillWidth: true
-                                        Layout.preferredHeight: 32
-                                        model: ["Default", "altgr-intl (with dead keys)", "Dvorak", "Colemak", "Workman"]
-                                        currentIndex: 0
-                                        onActivated: root.selectedKeyVariant = currentText
-                                        background: Rectangle { color: "#180404"; radius: 4; border.color: "#441111"; border.width: 1 }
-                                        contentItem: Text { leftPadding: 10; text: variantCombo.displayText; color: "#fff"; verticalAlignment: Text.AlignVCenter }
-                                    }
-                                }
-                            }
-
-                            // Interactive Virtual Keyboard Diagram
-                            Rectangle {
-                                Layout.fillWidth: true
-                                height: 180
-                                radius: 6
-                                color: "#100202"
-                                border.color: "#330808"
-                                border.width: 1
-
-                                ColumnLayout {
-                                    anchors.centerIn: parent
-                                    spacing: 4
-
-                                    // Row 1: Esc + Function keys
-                                    Row {
-                                        spacing: 4
-                                        Repeater {
-                                            model: ["Esc", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12"]
-                                            Rectangle {
-                                                width: index === 0 ? 38 : 32
-                                                height: 24
-                                                radius: 3
-                                                color: root.lastPressedKey.toUpperCase() === modelData.toUpperCase() ? "#ff2222" : "#1a0505"
-                                                border.color: "#441111"
-                                                border.width: 1
-                                                Text { anchors.centerIn: parent; text: modelData; font.pixelSize: 9; color: "#fff" }
-                                                MouseArea { anchors.fill: parent; onClicked: root.lastPressedKey = modelData }
-                                            }
-                                        }
-                                    }
-
-                                    // Row 2: Number row
-                                    Row {
-                                        spacing: 4
-                                        Repeater {
-                                            model: ["`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "Bksp"]
-                                            Rectangle {
-                                                width: index === 13 ? 54 : 32
-                                                height: 28
-                                                radius: 3
-                                                color: root.lastPressedKey.toUpperCase() === modelData.toUpperCase() ? "#ff2222" : "#200606"
-                                                border.color: "#551111"
-                                                border.width: 1
-                                                Text { anchors.centerIn: parent; text: modelData; font.pixelSize: 10; font.bold: true; color: "#fff" }
-                                                MouseArea { anchors.fill: parent; onClicked: root.lastPressedKey = modelData }
-                                            }
-                                        }
-                                    }
-
-                                    // Row 3: QWERTY row
-                                    Row {
-                                        spacing: 4
-                                        Repeater {
-                                            model: ["Tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", "\\"]
-                                            Rectangle {
-                                                width: index === 0 ? 46 : (index === 13 ? 40 : 32)
-                                                height: 28
-                                                radius: 3
-                                                color: root.lastPressedKey.toUpperCase() === modelData.toUpperCase() ? "#ff2222" : "#200606"
-                                                border.color: "#551111"
-                                                border.width: 1
-                                                Text { anchors.centerIn: parent; text: modelData; font.pixelSize: 10; font.bold: true; color: "#fff" }
-                                                MouseArea { anchors.fill: parent; onClicked: root.lastPressedKey = modelData }
-                                            }
-                                        }
-                                    }
-
-                                    // Row 4: ASDF row
-                                    Row {
-                                        spacing: 4
-                                        Repeater {
-                                            model: ["Caps", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", "Enter"]
-                                            Rectangle {
-                                                width: index === 0 ? 52 : (index === 12 ? 58 : 32)
-                                                height: 28
-                                                radius: 3
-                                                color: root.lastPressedKey.toUpperCase() === modelData.toUpperCase() ? "#ff2222" : "#200606"
-                                                border.color: "#551111"
-                                                border.width: 1
-                                                Text { anchors.centerIn: parent; text: modelData; font.pixelSize: 10; font.bold: true; color: "#fff" }
-                                                MouseArea { anchors.fill: parent; onClicked: root.lastPressedKey = modelData }
-                                            }
-                                        }
-                                    }
-
-                                    // Row 5: ZXCV row & Space
-                                    Row {
-                                        spacing: 4
-                                        Repeater {
-                                            model: ["Shift", "Z", "X", "C", "V", "B", "N", "M", ",", ".", "/", "Shift"]
-                                            Rectangle {
-                                                width: index === 0 || index === 11 ? 64 : 32
-                                                height: 28
-                                                radius: 3
-                                                color: root.lastPressedKey.toUpperCase() === modelData.toUpperCase() ? "#ff2222" : "#200606"
-                                                border.color: "#551111"
-                                                border.width: 1
-                                                Text { anchors.centerIn: parent; text: modelData; font.pixelSize: 10; font.bold: true; color: "#fff" }
-                                                MouseArea { anchors.fill: parent; onClicked: root.lastPressedKey = modelData }
-                                            }
-                                        }
-                                    }
-
-                                    // Row 6: Spacebar
-                                    Row {
-                                        spacing: 4
-                                        Rectangle { width: 50; height: 26; radius: 3; color: "#1a0404"; border.color: "#441111"; Text { anchors.centerIn: parent; text: "Ctrl"; color: "#aaa"; font.pixelSize: 9 } }
-                                        Rectangle { width: 44; height: 26; radius: 3; color: "#1a0404"; border.color: "#441111"; Text { anchors.centerIn: parent; text: "Super"; color: "#cc0000"; font.pixelSize: 9; font.bold: true } }
-                                        Rectangle { width: 44; height: 26; radius: 3; color: "#1a0404"; border.color: "#441111"; Text { anchors.centerIn: parent; text: "Alt"; color: "#aaa"; font.pixelSize: 9 } }
-                                        Rectangle {
-                                            width: 240
-                                            height: 26
-                                            radius: 3
-                                            color: root.lastPressedKey === " " ? "#ff2222" : "#240606"
-                                            border.color: "#661111"
-                                            Text { anchors.centerIn: parent; text: "SPACE"; color: "#666"; font.pixelSize: 9 }
-                                            MouseArea { anchors.fill: parent; onClicked: root.lastPressedKey = " " }
-                                        }
-                                        Rectangle { width: 44; height: 26; radius: 3; color: "#1a0404"; border.color: "#441111"; Text { anchors.centerIn: parent; text: "AltGr"; color: "#aaa"; font.pixelSize: 9 } }
-                                        Rectangle { width: 50; height: 26; radius: 3; color: "#1a0404"; border.color: "#441111"; Text { anchors.centerIn: parent; text: "Ctrl"; color: "#aaa"; font.pixelSize: 9 } }
-                                    }
-                                }
-                            }
-
-                            // Interactive Keyboard Test Box
-                            Rectangle {
-                                Layout.fillWidth: true
-                                height: 72
-                                radius: 6
-                                color: "#140404"
-                                border.color: "#551111"
-                                border.width: 1
-
-                                ColumnLayout {
-                                    anchors.fill: parent
-                                    anchors.margins: 8
-                                    spacing: 4
-
                                     RowLayout {
                                         Layout.fillWidth: true
-                                        Text {
-                                            text: "TYPE HERE TO TEST YOUR KEYBOARD:"
-                                            font.pixelSize: 9
-                                            font.bold: true
-                                            font.family: "Monospace"
-                                            color: "#cc3333"
-                                        }
-                                        Item { Layout.fillWidth: true }
-                                        Text {
-                                            text: "LAST KEY: " + (root.lastPressedKey ? root.lastPressedKey : "NONE")
-                                            font.pixelSize: 9
-                                            font.family: "Monospace"
-                                            color: "#00cc66"
-                                        }
-                                    }
+                                        spacing: 14
 
-                                    RowLayout {
-                                        Layout.fillWidth: true
-                                        spacing: 8
-
-                                        TextField {
-                                            id: keyboardTestField
+                                        ColumnLayout {
                                             Layout.fillWidth: true
-                                            Layout.preferredHeight: 32
-                                            text: root.keyTestText
-                                            placeholderText: "Type any sentence, numbers or special characters to verify layout..."
-                                            color: "#ffffff"
-                                            font.pixelSize: 12
-                                            font.family: "Monospace"
-                                            selectByMouse: true
-                                            onTextChanged: {
-                                                root.keyTestText = text
-                                                if (text.length > 0) {
-                                                    root.lastPressedKey = text[text.length - 1]
+                                            spacing: 4
+                                            Text {
+                                                text: "KEYBOARD MODEL:"
+                                                font.pixelSize: 10
+                                                font.bold: true
+                                                font.family: "Monospace"
+                                                color: "#cc3333"
+                                            }
+                                            ComboBox {
+                                                id: modelCombo
+                                                Layout.fillWidth: true
+                                                Layout.preferredHeight: 32
+                                                model: ["Generic 105-Key PC (intl.)", "Generic 104-Key PC", "Lenovo ThinkPad Keyboard", "Apple Magic Keyboard"]
+                                                currentIndex: Math.max(0, model.indexOf(root.selectedKeyModel))
+                                                onActivated: root.selectedKeyModel = currentText
+                                                background: Rectangle { color: "#180404"; radius: 4; border.color: "#441111"; border.width: 1 }
+                                                contentItem: Text { leftPadding: 10; text: modelCombo.displayText; color: "#fff"; verticalAlignment: Text.AlignVCenter }
+                                            }
+                                        }
+
+                                        ColumnLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 4
+                                            Text {
+                                                text: "KEYBOARD LAYOUT:"
+                                                font.pixelSize: 10
+                                                font.bold: true
+                                                font.family: "Monospace"
+                                                color: "#cc3333"
+                                            }
+                                            ComboBox {
+                                                id: layoutCombo
+                                                Layout.fillWidth: true
+                                                Layout.preferredHeight: 32
+                                                model: ["English (US)", "English (UK)", "German (QWERTZ)", "French (AZERTY)", "Spanish", "Hindi (InScript)", "Japanese (Kana)"]
+                                                currentIndex: Math.max(0, model.indexOf(root.selectedKeyLayout))
+                                                onActivated: {
+                                                    root.selectedKeyLayout = currentText
+                                                    var v = root.getVariantsForLayout(currentText)
+                                                    variantCombo.model = v
+                                                    variantCombo.currentIndex = 0
+                                                    root.selectedKeyVariant = v[0]
+                                                }
+                                                background: Rectangle { color: "#180404"; radius: 4; border.color: "#441111"; border.width: 1 }
+                                                contentItem: Text { leftPadding: 10; text: layoutCombo.displayText; color: "#fff"; verticalAlignment: Text.AlignVCenter }
+                                            }
+                                        }
+
+                                        ColumnLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 4
+                                            Text {
+                                                text: "VARIANT:"
+                                                font.pixelSize: 10
+                                                font.bold: true
+                                                font.family: "Monospace"
+                                                color: "#cc3333"
+                                            }
+                                            ComboBox {
+                                                id: variantCombo
+                                                Layout.fillWidth: true
+                                                Layout.preferredHeight: 32
+                                                model: root.getVariantsForLayout(root.selectedKeyLayout)
+                                                currentIndex: Math.max(0, model.indexOf(root.selectedKeyVariant))
+                                                onActivated: root.selectedKeyVariant = currentText
+                                                background: Rectangle { color: "#180404"; radius: 4; border.color: "#441111"; border.width: 1 }
+                                                contentItem: Text { leftPadding: 10; text: variantCombo.displayText; color: "#fff"; verticalAlignment: Text.AlignVCenter }
+                                            }
+                                        }
+                                    }
+
+                                    // Interactive Virtual Keyboard Diagram (Synchronized in Real Time)
+                                    Rectangle {
+                                        Layout.fillWidth: true
+                                        height: 236
+                                        radius: 6
+                                        color: "#100202"
+                                        border.color: "#3a0808"
+                                        border.width: 1
+
+                                        ColumnLayout {
+                                            anchors.centerIn: parent
+                                            spacing: 4
+
+                                            // Top HUD Status Badge
+                                            RowLayout {
+                                                Layout.alignment: Qt.AlignHCenter
+                                                spacing: 8
+                                                Rectangle {
+                                                    width: 6
+                                                    height: 6
+                                                    radius: 3
+                                                    color: "#00ff66"
+                                                }
+                                                Text {
+                                                    text: "LIVE MATRIX SYNC:"
+                                                    font.pixelSize: 9
+                                                    font.bold: true
+                                                    font.family: "Monospace"
+                                                    color: "#ff3333"
+                                                }
+                                                Text {
+                                                    text: root.selectedKeyModel + " • [" + root.selectedKeyLayout + " / " + root.selectedKeyVariant + "]"
+                                                    font.pixelSize: 9
+                                                    font.bold: true
+                                                    font.family: "Monospace"
+                                                    color: "#ffffff"
+                                                }
+                                                Rectangle {
+                                                    visible: root.selectedKeyModel === "Lenovo ThinkPad Keyboard"
+                                                    color: "#330505"
+                                                    border.color: "#ff2222"
+                                                    radius: 3
+                                                    implicitWidth: tpText.implicitWidth + 10
+                                                    implicitHeight: 16
+                                                    Text {
+                                                        id: tpText
+                                                        anchors.centerIn: parent
+                                                        text: "🔴 TrackPoint Nub Active"
+                                                        font.pixelSize: 8
+                                                        font.family: "Monospace"
+                                                        color: "#ff8888"
+                                                    }
+                                                }
+                                                Rectangle {
+                                                    visible: root.selectedKeyModel === "Apple Magic Keyboard"
+                                                    color: "#221111"
+                                                    border.color: "#aa4444"
+                                                    radius: 3
+                                                    implicitWidth: macText.implicitWidth + 10
+                                                    implicitHeight: 16
+                                                    Text {
+                                                        id: macText
+                                                        anchors.centerIn: parent
+                                                        text: " Mac Modifiers (⌘/⌥/⌃)"
+                                                        font.pixelSize: 8
+                                                        font.family: "Monospace"
+                                                        color: "#ffffff"
+                                                    }
                                                 }
                                             }
 
-                                            background: Rectangle {
-                                                color: "#200606"
-                                                radius: 4
-                                                border.color: keyboardTestField.activeFocus ? "#cc0000" : "#441111"
-                                                border.width: 1
+                                            // Row 1: Esc + Function keys
+                                            Row {
+                                                spacing: 4
+                                                Repeater {
+                                                    model: root.kbRow1
+                                                    Rectangle {
+                                                        width: modelData.w
+                                                        height: 23
+                                                        radius: 3
+                                                        property bool isPressed: root.lastPressedKey && root.lastPressedKey.toUpperCase() === modelData.label.toUpperCase()
+                                                        color: isPressed ? "#ff2222" : (modelData.isAccent ? "#441212" : "#1a0505")
+                                                        border.color: isPressed ? "#ff5555" : (modelData.isAccent ? "#cc3333" : "#441111")
+                                                        border.width: 1
+                                                        Text { anchors.centerIn: parent; text: modelData.label; font.pixelSize: 8; color: modelData.isAccent ? "#ffaa33" : "#fff"; font.bold: !!modelData.isAccent }
+                                                        MouseArea {
+                                                            anchors.fill: parent
+                                                            cursorShape: Qt.PointingHandCursor
+                                                            onClicked: root.handleVirtualKeyPress(modelData.label)
+                                                        }
+                                                    }
+                                                }
                                             }
-                                        }
 
-                                        Rectangle {
-                                            width: 60
-                                            height: 32
-                                            radius: 4
-                                            color: "#2a0808"
-                                            border.color: "#661111"
-                                            border.width: 1
-
-                                            Text {
-                                                anchors.centerIn: parent
-                                                text: "Clear"
-                                                font.pixelSize: 11
-                                                color: "#dddddd"
+                                            // Row 2: Number row
+                                            Row {
+                                                spacing: 4
+                                                Repeater {
+                                                    model: root.kbRow2
+                                                    Rectangle {
+                                                        width: modelData.w
+                                                        height: 26
+                                                        radius: 3
+                                                        property bool isPressed: {
+                                                            if (!root.lastPressedKey) return false
+                                                            var lpk = root.lastPressedKey.toUpperCase()
+                                                            if (lpk === modelData.label.toUpperCase()) return true
+                                                            if (modelData.sub && root.lastPressedKey === modelData.sub) return true
+                                                            return false
+                                                        }
+                                                        color: isPressed ? "#ff2222" : (modelData.special ? "#1a0404" : "#200606")
+                                                        border.color: isPressed ? "#ff5555" : "#551111"
+                                                        border.width: 1
+                                                        Column {
+                                                            anchors.centerIn: parent
+                                                            spacing: 1
+                                                            Text { visible: !!modelData.sub; anchors.horizontalCenter: parent.horizontalCenter; text: modelData.sub || ""; font.pixelSize: 7; color: "#ff8888" }
+                                                            Text { anchors.horizontalCenter: parent.horizontalCenter; text: modelData.label; font.pixelSize: modelData.label.length > 2 ? 8 : 10; font.bold: true; color: "#fff" }
+                                                        }
+                                                        MouseArea {
+                                                            anchors.fill: parent
+                                                            cursorShape: Qt.PointingHandCursor
+                                                            onClicked: root.handleVirtualKeyPress(modelData.label)
+                                                        }
+                                                    }
+                                                }
                                             }
 
-                                            MouseArea {
-                                                anchors.fill: parent
-                                                cursorShape: Qt.PointingHandCursor
-                                                onClicked: keyboardTestField.text = ""
+                                            // Row 3: Tab + QWERTY/AZERTY row
+                                            Row {
+                                                spacing: 4
+                                                Repeater {
+                                                    model: root.kbRow3
+                                                    Rectangle {
+                                                        width: modelData.w
+                                                        height: 26
+                                                        radius: 3
+                                                        property bool isPressed: {
+                                                            if (!root.lastPressedKey) return false
+                                                            var lpk = root.lastPressedKey.toUpperCase()
+                                                            if (lpk === modelData.label.toUpperCase()) return true
+                                                            if (modelData.sub && root.lastPressedKey === modelData.sub) return true
+                                                            return false
+                                                        }
+                                                        color: isPressed ? "#ff2222" : (modelData.special ? "#1a0404" : "#200606")
+                                                        border.color: isPressed ? "#ff5555" : "#551111"
+                                                        border.width: 1
+                                                        Column {
+                                                            anchors.centerIn: parent
+                                                            spacing: 1
+                                                            Text { visible: !!modelData.sub; anchors.horizontalCenter: parent.horizontalCenter; text: modelData.sub || ""; font.pixelSize: 7; color: "#ff8888" }
+                                                            Text { anchors.horizontalCenter: parent.horizontalCenter; text: modelData.label; font.pixelSize: modelData.label.length > 2 ? 8 : 10; font.bold: true; color: "#fff" }
+                                                        }
+                                                        MouseArea {
+                                                            anchors.fill: parent
+                                                            cursorShape: Qt.PointingHandCursor
+                                                            onClicked: root.handleVirtualKeyPress(modelData.label)
+                                                        }
+                                                    }
+                                                }
+                                            }
+
+                                            // Row 4: Caps + Home row
+                                            Row {
+                                                spacing: 4
+                                                Repeater {
+                                                    model: root.kbRow4
+                                                    Rectangle {
+                                                        width: modelData.w
+                                                        height: 26
+                                                        radius: 3
+                                                        property bool isPressed: root.lastPressedKey && root.lastPressedKey.toUpperCase() === modelData.label.toUpperCase()
+                                                        color: isPressed ? "#ff2222" : (modelData.isAccent ? "#441212" : (modelData.special ? "#1a0404" : "#200606"))
+                                                        border.color: isPressed ? "#ff5555" : (modelData.isAccent ? "#cc3333" : "#551111")
+                                                        border.width: 1
+                                                        Text { anchors.centerIn: parent; text: modelData.label; font.pixelSize: modelData.label.length > 2 ? 8 : 10; font.bold: true; color: modelData.isAccent ? "#ffaa33" : "#fff" }
+                                                        MouseArea {
+                                                            anchors.fill: parent
+                                                            cursorShape: Qt.PointingHandCursor
+                                                            onClicked: root.handleVirtualKeyPress(modelData.label)
+                                                        }
+
+                                                        // ThinkPad TrackPoint Nub between G & H
+                                                        Rectangle {
+                                                            visible: root.selectedKeyModel === "Lenovo ThinkPad Keyboard" && modelData.label === "G"
+                                                            width: 10
+                                                            height: 10
+                                                            radius: 5
+                                                            color: "#ff1111"
+                                                            border.color: "#ffffff"
+                                                            border.width: 1
+                                                            z: 25
+                                                            anchors.verticalCenter: parent.bottom
+                                                            anchors.right: parent.right
+                                                            anchors.rightMargin: -7
+                                                            MouseArea {
+                                                                anchors.fill: parent
+                                                                cursorShape: Qt.PointingHandCursor
+                                                                onClicked: root.handleVirtualKeyPress("TrackPoint")
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+
+                                            // Row 5: Shift + Lower row + Up Arrow
+                                            Row {
+                                                spacing: 4
+                                                Repeater {
+                                                    model: root.kbRow5
+                                                    Rectangle {
+                                                        width: modelData.w
+                                                        height: 26
+                                                        radius: 3
+                                                        property bool isPressed: root.lastPressedKey && root.lastPressedKey.toUpperCase() === modelData.label.toUpperCase()
+                                                        color: isPressed ? "#ff2222" : (modelData.isArrow ? "#441212" : (modelData.special ? "#1a0404" : "#200606"))
+                                                        border.color: isPressed ? "#ff5555" : (modelData.isArrow ? "#cc3333" : "#551111")
+                                                        border.width: 1
+                                                        Text { anchors.centerIn: parent; text: modelData.label; font.pixelSize: modelData.isArrow ? 13 : (modelData.label.length > 2 ? 8 : 10); font.bold: true; color: modelData.isArrow ? "#ffaa33" : "#fff" }
+                                                        MouseArea {
+                                                            anchors.fill: parent
+                                                            cursorShape: Qt.PointingHandCursor
+                                                            onClicked: root.handleVirtualKeyPress(modelData.label)
+                                                        }
+                                                    }
+                                                }
+                                            }
+
+                                            // Row 6: Bottom row + Left/Down/Right Arrows
+                                            Row {
+                                                spacing: 4
+                                                Repeater {
+                                                    model: root.kbRow6
+                                                    Rectangle {
+                                                        width: modelData.w
+                                                        height: 25
+                                                        radius: 3
+                                                        property bool isPressed: modelData.isSpace ? (root.lastPressedKey === " " || root.lastPressedKey.toUpperCase() === "SPACE") : (root.lastPressedKey && root.lastPressedKey.toUpperCase() === modelData.label.toUpperCase())
+                                                        color: isPressed ? "#ff2222" : (modelData.isArrow ? "#441212" : (modelData.isSpace ? "#220505" : "#1a0404"))
+                                                        border.color: isPressed ? "#ff5555" : (modelData.isArrow ? "#cc3333" : (modelData.isSpace ? "#661111" : "#441111"))
+                                                        border.width: 1
+                                                        Text {
+                                                            anchors.centerIn: parent
+                                                            text: modelData.label
+                                                            font.pixelSize: modelData.isArrow ? 13 : (modelData.isSpace ? 9 : 8)
+                                                            font.bold: true
+                                                            color: modelData.isArrow ? "#ffaa33" : (modelData.color ? modelData.color : (modelData.isSpace ? "#666666" : "#aaaaaa"))
+                                                        }
+                                                        MouseArea {
+                                                            anchors.fill: parent
+                                                            cursorShape: Qt.PointingHandCursor
+                                                            onClicked: root.handleVirtualKeyPress(modelData.isSpace ? " " : modelData.label)
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
-                                }
-                            }
+
+                                    // Interactive Keyboard Test Box
+                                    Rectangle {
+                                        Layout.fillWidth: true
+                                        height: 72
+                                        radius: 6
+                                        color: "#140404"
+                                        border.color: "#551111"
+                                        border.width: 1
+
+                                        ColumnLayout {
+                                            anchors.fill: parent
+                                            anchors.margins: 8
+                                            spacing: 4
+
+                                            RowLayout {
+                                                Layout.fillWidth: true
+                                                Text {
+                                                    text: "TYPE HERE TO TEST YOUR KEYBOARD:"
+                                                    font.pixelSize: 9
+                                                    font.bold: true
+                                                    font.family: "Monospace"
+                                                    color: "#cc3333"
+                                                }
+                                                Item { Layout.fillWidth: true }
+                                                Text {
+                                                    text: "LAST KEY: " + (root.lastPressedKey ? root.lastPressedKey : "NONE")
+                                                    font.pixelSize: 9
+                                                    font.family: "Monospace"
+                                                    color: "#00cc66"
+                                                }
+                                            }
+
+                                            RowLayout {
+                                                Layout.fillWidth: true
+                                                spacing: 8
+
+                                                TextField {
+                                                    id: keyboardTestField
+                                                    Layout.fillWidth: true
+                                                    Layout.preferredHeight: 32
+                                                    text: root.keyTestText
+                                                    placeholderText: "Type any sentence, numbers or special characters to verify layout..."
+                                                    color: "#ffffff"
+                                                    font.pixelSize: 12
+                                                    font.family: "Monospace"
+                                                    selectByMouse: true
+                                                    onTextChanged: {
+                                                        root.keyTestText = text
+                                                        if (text.length > 0) {
+                                                            root.lastPressedKey = text[text.length - 1]
+                                                        }
+                                                    }
+                                                    Keys.onPressed: function(event) {
+                                                        if (event.key === Qt.Key_Left) root.lastPressedKey = "←"
+                                                        else if (event.key === Qt.Key_Right) root.lastPressedKey = "→"
+                                                        else if (event.key === Qt.Key_Up) root.lastPressedKey = "↑"
+                                                        else if (event.key === Qt.Key_Down) root.lastPressedKey = "↓"
+                                                        else if (event.key === Qt.Key_Delete) root.lastPressedKey = "Del"
+                                                        else if (event.key === Qt.Key_PageUp) root.lastPressedKey = "PgUp"
+                                                        else if (event.key === Qt.Key_PageDown) root.lastPressedKey = "PgDn"
+                                                        else if (event.key === Qt.Key_End) root.lastPressedKey = "End"
+                                                        else if (event.key === Qt.Key_Print) root.lastPressedKey = "PrtSc"
+                                                        else if (event.key === Qt.Key_Backspace) root.lastPressedKey = (root.selectedKeyModel === "Apple Magic Keyboard") ? "delete" : "Bksp"
+                                                        else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) root.lastPressedKey = (root.selectedKeyModel === "Apple Magic Keyboard") ? "return" : "Enter"
+                                                        else if (event.key === Qt.Key_Tab) root.lastPressedKey = "Tab"
+                                                        else if (event.key === Qt.Key_Space) root.lastPressedKey = "SPACE"
+                                                        else if (event.text) root.lastPressedKey = event.text
+                                                    }
+
+                                                    background: Rectangle {
+                                                        color: "#200606"
+                                                        radius: 4
+                                                        border.color: keyboardTestField.activeFocus ? "#cc0000" : "#441111"
+                                                        border.width: 1
+                                                    }
+                                                }
+
+                                                Rectangle {
+                                                    width: 60
+                                                    height: 32
+                                                    radius: 4
+                                                    color: "#2a0808"
+                                                    border.color: "#661111"
+                                                    border.width: 1
+
+                                                    Text {
+                                                        anchors.centerIn: parent
+                                                        text: "Clear"
+                                                        font.pixelSize: 11
+                                                        color: "#dddddd"
+                                                    }
+
+                                                    MouseArea {
+                                                        anchors.fill: parent
+                                                        cursorShape: Qt.PointingHandCursor
+                                                        onClicked: keyboardTestField.text = ""
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
                         }
                     }
 
@@ -1486,7 +2257,7 @@ Window {
                             // Visual Partition Diagram (Proposed Disk Layout)
                             Rectangle {
                                 Layout.fillWidth: true
-                                height: 96
+                                height: root.partitionOption === "manual" ? 134 : 104
                                 radius: 6
                                 color: "#140404"
                                 border.color: "#441111"
@@ -1500,7 +2271,11 @@ Window {
                                     RowLayout {
                                         Layout.fillWidth: true
                                         Text {
-                                            text: "PROPOSED PARTITION LAYOUT FOR: /dev/nvme0n1"
+                                            text: root.partitionOption === "erase"
+                                                  ? ("PROPOSED PARTITION LAYOUT (CLEAN INSTALL): " + root.selectedDiskDevice)
+                                                  : (root.partitionOption === "alongside"
+                                                     ? ("PROPOSED DUAL-BOOT PARTITION LAYOUT: " + root.selectedDiskDevice)
+                                                     : ("MANUAL PARTITION TABLE & MOUNT POINTS: " + root.selectedDiskDevice))
                                             font.pixelSize: 9
                                             font.bold: true
                                             font.family: "Monospace"
@@ -1508,15 +2283,16 @@ Window {
                                         }
                                         Item { Layout.fillWidth: true }
                                         Text {
-                                            text: "Total: 512.1 GB (GPT Partition Table)"
+                                            text: "Total: " + root.selectedDiskSize + " (GPT Partition Table)"
                                             font.pixelSize: 9
                                             font.family: "Monospace"
                                             color: "#888888"
                                         }
                                     }
 
-                                    // Graphical Multi-Partition Bar
+                                    // Graphical Multi-Partition Bar (Erase Disk Mode)
                                     RowLayout {
+                                        visible: root.partitionOption === "erase"
                                         Layout.fillWidth: true
                                         height: 36
                                         spacing: 3
@@ -1550,7 +2326,7 @@ Window {
                                             ColumnLayout {
                                                 anchors.centerIn: parent
                                                 spacing: 1
-                                                Text { text: "Umbrella Root (/) • Btrfs Subvolumes (@, @home, @snapshots, @var)"; font.pixelSize: 10; font.bold: true; color: "#fff" }
+                                                Text { text: "Umbrella Root (/) • Btrfs Subvolumes (@, @home, @snapshots, @cache, @log)"; font.pixelSize: 10; font.bold: true; color: "#fff" }
                                                 Text { text: "503.5 GB • zstd compression enabled • automated snapshots"; font.pixelSize: 8; color: "#ffe0e0" }
                                             }
                                         }
@@ -1573,14 +2349,174 @@ Window {
                                         }
                                     }
 
+                                    // Graphical Multi-Partition Bar (Alongside / Dual-Boot Mode)
+                                    RowLayout {
+                                        visible: root.partitionOption === "alongside"
+                                        Layout.fillWidth: true
+                                        height: 36
+                                        spacing: 3
+
+                                        // Partition 1: Existing Operating System (Preserved)
+                                        Rectangle {
+                                            Layout.preferredWidth: 260
+                                            Layout.fillHeight: true
+                                            radius: 3
+                                            color: "#101d2d"
+                                            border.color: "#1e5387"
+                                            border.width: 1
+
+                                            ColumnLayout {
+                                                anchors.centerIn: parent
+                                                spacing: 1
+                                                Text { text: "🛡️ Existing OS (Windows / Linux)"; font.pixelSize: 9; font.bold: true; color: "#66aaff" }
+                                                Text { text: "250.0 GB (NTFS/ext4) • Kept Intact"; font.pixelSize: 7; color: "#aaccff" }
+                                            }
+                                        }
+
+                                        // Partition 2: EFI ESP
+                                        Rectangle {
+                                            Layout.preferredWidth: 55
+                                            Layout.fillHeight: true
+                                            radius: 3
+                                            color: "#880000"
+                                            border.color: "#cc2222"
+                                            border.width: 1
+
+                                            ColumnLayout {
+                                                anchors.centerIn: parent
+                                                spacing: 1
+                                                Text { text: "ESP"; font.pixelSize: 8; font.bold: true; color: "#fff" }
+                                                Text { text: "512 MB"; font.pixelSize: 7; color: "#ddd" }
+                                            }
+                                        }
+
+                                        // Partition 3: Umbrella OS (Shrunk Free Space)
+                                        Rectangle {
+                                            Layout.fillWidth: true
+                                            Layout.fillHeight: true
+                                            radius: 3
+                                            color: "#cc1111"
+                                            border.color: "#ff4444"
+                                            border.width: 1
+
+                                            ColumnLayout {
+                                                anchors.centerIn: parent
+                                                spacing: 1
+                                                Text { text: "Umbrella OS (/) • Btrfs (@, @home, @snapshots)"; font.pixelSize: 9; font.bold: true; color: "#fff" }
+                                                Text { text: "253.5 GB • Allocated Free Space"; font.pixelSize: 7; color: "#ffe0e0" }
+                                            }
+                                        }
+
+                                        // Partition 4: Swap
+                                        Rectangle {
+                                            Layout.preferredWidth: 70
+                                            Layout.fillHeight: true
+                                            radius: 3
+                                            color: "#441111"
+                                            border.color: "#882222"
+                                            border.width: 1
+
+                                            ColumnLayout {
+                                                anchors.centerIn: parent
+                                                spacing: 1
+                                                Text { text: "Swap"; font.pixelSize: 8; font.bold: true; color: "#fff" }
+                                                Text { text: "8.0 GB"; font.pixelSize: 7; color: "#ddd" }
+                                            }
+                                        }
+                                    }
+
+                                    // Manual Partition Table View (Expert Mode)
+                                    ColumnLayout {
+                                        visible: root.partitionOption === "manual"
+                                        Layout.fillWidth: true
+                                        spacing: 2
+
+                                        // Table Header
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 8
+                                            Text { text: "PARTITION"; font.pixelSize: 8; font.bold: true; font.family: "Monospace"; color: "#888888"; Layout.preferredWidth: 90 }
+                                            Text { text: "FS TYPE"; font.pixelSize: 8; font.bold: true; font.family: "Monospace"; color: "#888888"; Layout.preferredWidth: 70 }
+                                            Text { text: "MOUNT POINT"; font.pixelSize: 8; font.bold: true; font.family: "Monospace"; color: "#888888"; Layout.fillWidth: true }
+                                            Text { text: "SIZE"; font.pixelSize: 8; font.bold: true; font.family: "Monospace"; color: "#888888"; Layout.preferredWidth: 60 }
+                                            Text { text: "FLAGS"; font.pixelSize: 8; font.bold: true; font.family: "Monospace"; color: "#888888"; Layout.preferredWidth: 70 }
+                                        }
+
+                                        // Row 1: ESP
+                                        Rectangle {
+                                            Layout.fillWidth: true
+                                            height: 18
+                                            color: "#220505"
+                                            radius: 2
+                                            RowLayout {
+                                                anchors.fill: parent
+                                                anchors.leftMargin: 4
+                                                anchors.rightMargin: 4
+                                                spacing: 8
+                                                Text { text: root.selectedDiskDevice + "p1"; font.pixelSize: 8; font.family: "Monospace"; color: "#ff8888"; Layout.preferredWidth: 90 }
+                                                Text { text: "fat32"; font.pixelSize: 8; font.family: "Monospace"; color: "#ffffff"; Layout.preferredWidth: 70 }
+                                                Text { text: "/boot/efi"; font.pixelSize: 8; font.bold: true; font.family: "Monospace"; color: "#00ff66"; Layout.fillWidth: true }
+                                                Text { text: "512 MB"; font.pixelSize: 8; font.family: "Monospace"; color: "#dddddd"; Layout.preferredWidth: 60 }
+                                                Text { text: "boot, esp"; font.pixelSize: 8; font.family: "Monospace"; color: "#ffaa00"; Layout.preferredWidth: 70 }
+                                            }
+                                        }
+
+                                        // Row 2: Root Btrfs
+                                        Rectangle {
+                                            Layout.fillWidth: true
+                                            height: 18
+                                            color: "#280707"
+                                            radius: 2
+                                            RowLayout {
+                                                anchors.fill: parent
+                                                anchors.leftMargin: 4
+                                                anchors.rightMargin: 4
+                                                spacing: 8
+                                                Text { text: root.selectedDiskDevice + "p2"; font.pixelSize: 8; font.family: "Monospace"; color: "#ff8888"; Layout.preferredWidth: 90 }
+                                                Text { text: "btrfs"; font.pixelSize: 8; font.family: "Monospace"; color: "#ffffff"; Layout.preferredWidth: 70 }
+                                                Text { text: "/ (@, @home, @snapshots, @cache, @log)"; font.pixelSize: 8; font.bold: true; font.family: "Monospace"; color: "#00ff66"; Layout.fillWidth: true }
+                                                Text { text: "503.5 GB"; font.pixelSize: 8; font.family: "Monospace"; color: "#dddddd"; Layout.preferredWidth: 60 }
+                                                Text { text: "root"; font.pixelSize: 8; font.family: "Monospace"; color: "#ffaa00"; Layout.preferredWidth: 70 }
+                                            }
+                                        }
+
+                                        // Row 3: Swap
+                                        Rectangle {
+                                            Layout.fillWidth: true
+                                            height: 18
+                                            color: "#220505"
+                                            radius: 2
+                                            RowLayout {
+                                                anchors.fill: parent
+                                                anchors.leftMargin: 4
+                                                anchors.rightMargin: 4
+                                                spacing: 8
+                                                Text { text: root.selectedDiskDevice + "p3"; font.pixelSize: 8; font.family: "Monospace"; color: "#ff8888"; Layout.preferredWidth: 90 }
+                                                Text { text: "linux-swap"; font.pixelSize: 8; font.family: "Monospace"; color: "#ffffff"; Layout.preferredWidth: 70 }
+                                                Text { text: "[swap]"; font.pixelSize: 8; font.bold: true; font.family: "Monospace"; color: "#00ff66"; Layout.fillWidth: true }
+                                                Text { text: "8.0 GB"; font.pixelSize: 8; font.family: "Monospace"; color: "#dddddd"; Layout.preferredWidth: 60 }
+                                                Text { text: "swap"; font.pixelSize: 8; font.family: "Monospace"; color: "#ffaa00"; Layout.preferredWidth: 70 }
+                                            }
+                                        }
+                                    }
+
                                     // Sub-options row
                                     RowLayout {
                                         Layout.fillWidth: true
                                         spacing: 16
 
-                                        Text { text: "Filesystem: Btrfs (zstd:3)"; font.pixelSize: 9; font.family: "Monospace"; color: "#00cc66" }
-                                        Text { text: "Bootloader: GRUB UEFI (/boot/efi)"; font.pixelSize: 9; font.family: "Monospace"; color: "#00cc66" }
-                                        Text { text: "TRIM: Enabled"; font.pixelSize: 9; font.family: "Monospace"; color: "#00cc66" }
+                                        Text {
+                                            text: root.partitionOption === "alongside"
+                                                  ? "Dual-Boot: Existing OS safe & untouched • GRUB OS-Prober enabled"
+                                                  : (root.partitionOption === "manual"
+                                                     ? "Manual Mode: Custom mount points • /boot/efi (FAT32) & / (Btrfs) required"
+                                                     : "Filesystem: Btrfs (zstd:3) • Bootloader: GRUB UEFI • Subvolumes: @, @home, @snapshots")
+                                            font.pixelSize: 9
+                                            font.family: "Monospace"
+                                            color: "#00cc66"
+                                        }
+                                        Item { Layout.fillWidth: true }
+                                        Text { text: "TRIM: Enabled"; font.pixelSize: 9; font.family: "Monospace"; color: "#888888" }
                                     }
                                 }
                             }
@@ -1835,10 +2771,10 @@ Window {
                                         anchors.margins: 12
                                         spacing: 4
                                         Text { text: "1. LOCATION & LOCALE"; font.pixelSize: 10; font.bold: true; font.family: "Monospace"; color: "#cc0000" }
-                                        Text { text: "• Region: " + root.selectedRegion; font.pixelSize: 11; color: "#ffffff" }
-                                        Text { text: "• Zone / City: " + root.selectedZone; font.pixelSize: 11; color: "#ffffff" }
-                                        Text { text: "• System Locale: " + root.selectedLocale; font.pixelSize: 11; color: "#aaaaaa" }
-                                        Text { text: "• Language: " + root.selectedLanguage; font.pixelSize: 11; color: "#aaaaaa" }
+                                        Text { text: "• Country: " + root.selectedFlag + " " + root.selectedCountry + " (" + root.selectedCapital + ")"; font.pixelSize: 11; font.bold: true; color: "#ffffff" }
+                                        Text { text: "• Zone: " + root.selectedRegion + " / " + root.selectedZone + " (" + root.selectedUtcOffset + ")"; font.pixelSize: 11; color: "#ffffff" }
+                                        Text { text: "• System Locale: " + root.selectedLocale + " • " + root.selectedCurrency; font.pixelSize: 10; color: "#aaaaaa" }
+                                        Text { text: "• Language: " + root.selectedLanguage; font.pixelSize: 10; color: "#aaaaaa" }
                                     }
                                 }
 
@@ -1874,10 +2810,22 @@ Window {
                                         anchors.margins: 12
                                         spacing: 4
                                         Text { text: "3. STORAGE & PARTITIONS"; font.pixelSize: 10; font.bold: true; font.family: "Monospace"; color: "#cc0000" }
-                                        Text { text: "• Target: /dev/nvme0n1 (512 GB NVMe)"; font.pixelSize: 11; color: "#ffffff" }
-                                        Text { text: "• Scheme: GPT (Erase disk & clean install)"; font.pixelSize: 11; color: "#ffffff" }
-                                        Text { text: "• ESP: 512 MB FAT32 (/boot/efi)"; font.pixelSize: 10; color: "#aaaaaa" }
-                                        Text { text: "• Root: Btrfs (@, @home, @snapshots, @var)"; font.pixelSize: 10; color: "#aaaaaa" }
+                                        Text { text: "• Target: " + root.selectedDiskDevice + " (" + root.selectedDiskSize + ")"; font.pixelSize: 11; color: "#ffffff" }
+                                        Text {
+                                            text: "• Mode: " + (root.partitionOption === "erase" ? "Erase Disk (Clean Install)" : (root.partitionOption === "alongside" ? "Install Alongside (Dual-Boot)" : "Manual Custom Partitioning"))
+                                            font.pixelSize: 11
+                                            color: "#ffffff"
+                                        }
+                                        Text {
+                                            text: root.partitionOption === "alongside" ? "• Existing OS: Preserved untouched (shrink & share)" : "• ESP: 512 MB FAT32 (/boot/efi)"
+                                            font.pixelSize: 10
+                                            color: "#aaaaaa"
+                                        }
+                                        Text {
+                                            text: root.partitionOption === "manual" ? "• Custom Mounts: /boot/efi (512M), / (btrfs), [swap] (8G)" : "• Root: Btrfs Subvolumes (@, @home, @snapshots, @cache, @log)"
+                                            font.pixelSize: 10
+                                            color: "#aaaaaa"
+                                        }
                                     }
                                 }
 
