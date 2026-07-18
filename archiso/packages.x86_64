@@ -8,6 +8,7 @@ bash-completion
 bat
 bind
 btop
+btrfs-progs
 calamares
 ckbcomp
 code
@@ -74,6 +75,7 @@ nodejs
 noto-fonts
 noto-fonts-emoji
 npm
+ntfs-3g
 okular
 ollama
 opencode
@@ -143,6 +145,7 @@ wireplumber
 wpa_supplicant
 xorg-server
 xorg-xrandr
+xfsprogs
 yaml-cpp
 zip
 zsh
