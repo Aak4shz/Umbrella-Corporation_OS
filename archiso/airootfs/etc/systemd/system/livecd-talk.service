@@ -1,5 +1,6 @@
 [Unit]
 Description=Screen reader service
+Wants=livecd-alsa-unmuter.service
 After=livecd-alsa-unmuter.service
 Before=getty@tty1.service
 ConditionKernelCommandLine=accessibility=on
