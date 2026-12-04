@@ -1,37 +1,18 @@
 # ~/.zshrc - Umbrella OS Shell Configuration
 
-export ZSH="$HOME/.oh-my-zsh"
-
-# Theme - Powerlevel10k with Red Queen customization
-ZSH_THEME="powerlevel10k/powerlevel10k"
-
-# Plugins
-plugins=(
-  git
-  zsh-autosuggestions
-  zsh-syntax-highlighting
-  python
-  pip
-  gradle
-  mvn
-  docker
-  history
-  colored-man-pages
-  command-not-found
-)
-
-[[ -f $ZSH/oh-my-zsh.sh ]] && source $ZSH/oh-my-zsh.sh
+autoload -Uz compinit
+compinit
+PROMPT='%F{red}%n@%m%f %~ %# '
 
 # --- UMBRELLA OS Environment Variables ----------------------------------------
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
-export PATH=$JAVA_HOME/bin:$PATH
-export PYTHONPATH=$HOME/.local/lib/python3.12:$PYTHONPATH
+export PATH="$JAVA_HOME/bin:$HOME/.local/bin:$PATH"
 export OLLAMA_HOST=127.0.0.1:11434
 
 # --- Aliases - Red Queen Commands ---------------------------------------------
 alias cls="clear"
-alias ll="eza -lh --icons --git 2>/dev/null || ls -lh --color=auto"
-alias la="eza -la --icons --git 2>/dev/null || ls -la --color=auto"
+alias ll="eza -lh --icons --git"
+alias la="eza -la --icons --git"
 alias ..="cd .."
 alias ...="cd ../.."
 
@@ -44,8 +25,6 @@ alias gl="git log --oneline --graph --decorate --all"
 
 # AI shortcuts
 alias ai="ollama run llama3.2"
-alias aider="aider --model ollama/llama3.2"
-alias opencode="opencode"
 
 # Java shortcuts
 alias jrun="java -jar"
@@ -70,5 +49,8 @@ if [[ $- == *i* ]]; then
   command -v fastfetch &>/dev/null && fastfetch
 fi
 
-# Powerlevel10k instant prompt
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+  plugin_file="/usr/share/zsh/plugins/$plugin/$plugin.zsh"
+  [[ -r "$plugin_file" ]] && source "$plugin_file"
+done
+unset plugin plugin_file
