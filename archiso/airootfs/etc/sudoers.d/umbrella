@@ -1,2 +1,3 @@
-umbrella ALL=(ALL:ALL) NOPASSWD: ALL
-%wheel ALL=(ALL:ALL) NOPASSWD: ALL
+Cmnd_Alias UMBRELLA_INSTALLER = /usr/bin/calamares -platform xcb
+Defaults!UMBRELLA_INSTALLER env_reset, env_keep = "DISPLAY XAUTHORITY"
+umbrella ALL=(root) NOPASSWD: NOSETENV: UMBRELLA_INSTALLER
