@@ -10,14 +10,10 @@ if pgrep -x "calamares" >/dev/null 2>&1; then
     exit 0
 fi
 
-# Allow root display access under X11 if xhost is available
-if [ -n "${DISPLAY}" ] && command -v xhost >/dev/null 2>&1; then
-    xhost +local:root >/dev/null 2>&1 || true
+# Use the desktop session's X11 or Xwayland authorization.
+export XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}"
+if [[ -z "${DISPLAY:-}" || ! -r "$XAUTHORITY" ]]; then
+    echo "The Umbrella OS installer requires an authenticated desktop display." >&2
+    exit 1
 fi
-
-# Export display environment for root
-export QT_AUTO_SCREEN_SCALE_FACTOR=1
-export QT_QPA_PLATFORM="wayland;xcb"
-
-# Launch Calamares with debug output redirected to /tmp/calamares.log
-exec sudo -E calamares -d "$@" > /tmp/calamares.log 2>&1
+exec /usr/bin/sudo -n -- /usr/bin/calamares -platform xcb
